@@ -1,0 +1,23 @@
+1796618028.463 installed=d021e30b59780d968dd4978f9cebf4880d5f5349ecf2d31ca0d9155feb05a5db fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796618028.582 Unrestricted guest HTTP control status HTTP/1.1 200 OK
+1796618032.871 AVD wire control {"node_A": 0, "node_B": 0, "direct_sentinel": 1, "udp_sentinel": 1, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 2, "dot_packets_all_uids": 15, "udp443_packets_all_uids": 0}
+1796618032.871 Cold launch existing QA configuration
+1796618038.695 Home after import: GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | QA-full-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | QA-full-ed3404e51852，账号 Profile：GPT，全代理 | 更多操作：QA-full-ed3404e51852 | QA-repeat-5b006419463e，账号 Profile：GPT，全代理 | 更多操作：QA-repeat-5b006419463e | 应用 | 代理状态：全代理已就绪；规则分流已就绪。打开代理管理 | 账号 Profile 管理 | 添加应用
+1796618038.701 Open mode full
+1796618038.718 Tap visible 添加应用 FAB
+1796618050.790 Tap 保存并添加应用
+1796618059.892 BrowserActivity opened QA-full-3f6f0b1efcbf
+1796618064.800 AVD wire full {"node_A": 47, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 24, "dot_packets_all_uids": 15, "udp443_packets_all_uids": 0}
+1796618064.800 Open mode rules
+1796618064.816 Tap visible 添加应用 FAB
+1796618076.464 Tap 按规则分流
+1796618081.803 Tap 保存并添加应用
+1796618090.851 BrowserActivity opened QA-rules-3f6f0b1efcbf
+1796618095.380 AVD wire rules {"node_A": 30, "node_B": 0, "direct_sentinel": 12, "udp_sentinel": 0, "clear_dns_packets_all_uids": 12, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 18, "dot_packets_all_uids": 39, "udp443_packets_all_uids": 0}
+1796618095.381 Open mode local
+1796618095.397 Tap visible 添加应用 FAB
+1796618106.462 Tap 保存并添加应用
+1796618117.505 Card launch pending 站点信息 | 可为同一网址创建多个入口（例如工作与个人账号）。 | 应用名称 | 首尾空白会自动去除 | 0 / 80 | 网站地址（URL） | 仅支持绝对 http:// 或 https:// 网址，禁止包含账号密码（@）。 | 账号 Profile | 同一 Profile 共享登录状态；不同 Profile 数据完全隔离。 | 新建 Profile | G | GPT | 已选择 · 独立浏览器数据目录 | G | Gemini | 独立浏览器数据目录 | 连接方式 | 连接方式属于单个应用入口，默认全代理；同一 Profile 可建不同模式入口。 | 全代理 | 默认 · FULL | 返回 | 添加应用 | 保存并添加应用
+1796618177.458 Visible labels: 站点信息 | 可为同一网址创建多个入口（例如工作与个人账号）。 | 应用名称 | 首尾空白会自动去除 | 0 / 80 | 网站地址（URL） | 仅支持绝对 http:// 或 https:// 网址，禁止包含账号密码（@）。 | 账号 Profile | 同一 Profile 共享登录状态；不同 Profile 数据完全隔离。 | 新建 Profile | G | GPT | 已选择 · 独立浏览器数据目录 | G | Gemini | 独立浏览器数据目录 | 连接方式 | 连接方式属于单个应用入口，默认全代理；同一 Profile 可建不同模式入口。 | 全代理 | 默认 · FULL | 返回 | 添加应用 | 保存并添加应用
+1796618177.607 AVD wire local {"node_A": 0, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 36, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 50, "dot_packets_all_uids": 33, "udp443_packets_all_uids": 0}
+1796618177.608 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": ["block-arrived@A", "blocked@A", "direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-blocked@A", "ws-open@A", "ws@A", "wss-fail@A"], "rules": ["direct@direct", "fetch@direct", "frame@direct", "media@direct", "page@direct", "rtc-hidden@direct", "sse-message@direct", "sse@direct", "sw-blocked@direct", "ws-open@direct", "ws@direct", "wss-fail@direct"], "local": [], "repeat": []}

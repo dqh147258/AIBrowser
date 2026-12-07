@@ -1,0 +1,15 @@
+1796615282.731 installed=bed939cc296ff507ee2522ba315f6956bfc0355e0151cd0819dfc046f7b02ed6 fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796615282.806 Unrestricted guest HTTP control status HTTP/1.0 200 OK
+1796615289.510 Home after import: 规则分流暂不可用 | 代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理
+1796615289.510 Open mode full
+1796615289.510 Tap visible 添加应用 FAB
+1796615301.690 Tap 保存并添加应用
+1796615304.762 Tap QA-full-bf5350d93e12，账号 Profile
+1796615320.797 Open mode local
+1796615320.797 Tap visible 添加应用 FAB
+1796615332.908 Tap 保存并添加应用
+1796615335.980 Tap QA-local-bf5350d93e12，账号 Profile
+1796615376.567 Page unavailable local
+1796615378.592 Browser UI 规则分流暂不可用 | 代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理
+1796615379.633 Tap visible 添加应用 FAB
+1796615381.715 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": ["direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-blocked@A", "ws-fail@A", "ws@A", "wss-fail@A"], "rules": [], "local": []}

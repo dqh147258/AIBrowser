@@ -1,0 +1,15 @@
+ro.build.fingerprint=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+ro.build.version.sdk=36
+ro.product.cpu.abi=x86_64
+ro.build.type=userdebug
+ro.build.tags=dev-keys
+ro.debuggable=1
+selinux=Enforcing
+app-release.apk sha256=7ca61fc2d2d0bb49c3228823e26b71974e13f2019722d7cc6ddc572cd3943ccf bytes=46435
+pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+LocalGeckoProbe-release.apk sha256=daa8076a1415404eea94743afb7bf874179f04f4580dd847b075f2da37d76cbc bytes=412427357
+pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+app-qa.apk sha256=2dae8760b6af74c2eed7a1d06d7ac1b3b0b9befa9750ca01dcada4481eb6c153 bytes=46439
+pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+LocalGeckoProbe-qa.apk sha256=9208e03abbcacad8f7b7f7b04733623f48c9499b72770e23791bbdbb25e24845 bytes=412427365
+pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]

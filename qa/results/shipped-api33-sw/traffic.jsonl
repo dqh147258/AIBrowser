@@ -1,0 +1,68 @@
+{"time_ns": 1796618364908218000, "event": "start", "run": "7968901d0921", "host": "7968901d0921.aibrowser.invalid", "nodes": {"A": 52439, "B": 60938}, "http": 60937, "udp": 65039}
+{"time_ns": 1796618364912076000, "event": "socks-connect", "ingress": "B", "host": "7968901d0921.aibrowser.invalid", "port": 443, "atyp": 3}
+{"time_ns": 1796618364914585000, "event": "tls-established", "ingress": "B"}
+{"time_ns": 1796618364914870000, "event": "http", "ingress": "B", "mode": "control", "resource": "secure", "sequence": null, "range": false}
+{"time_ns": 1796618364915577000, "event": "socks-connect", "ingress": "B", "host": "7968901d0921.aibrowser.invalid", "port": 443, "atyp": 3}
+{"time_ns": 1796618364917364000, "event": "tls-established", "ingress": "B"}
+{"time_ns": 1796618364917603000, "event": "http", "ingress": "B", "mode": "control", "resource": "ws", "sequence": null, "range": false}
+{"time_ns": 1796618364917757000, "event": "host-tls-wss-controls-passed"}
+{"time_ns": 1796618364917920000, "event": "websocket-ended", "ingress": "B", "mode": "control"}
+{"time_ns": 1796618364966103000, "event": "http", "ingress": "direct", "mode": "control", "resource": "direct", "sequence": null, "range": false}
+{"time_ns": 1796618365134759000, "event": "udp-control"}
+{"time_ns": 1796618401867065000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618401874302000, "event": "http", "ingress": "A", "mode": "local", "resource": "page", "sequence": null, "range": false}
+{"time_ns": 1796618402113556000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402127394000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402139864000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402141948000, "event": "http", "ingress": "A", "mode": "local", "resource": "frame", "sequence": null, "range": false}
+{"time_ns": 1796618402178416000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402180569000, "event": "http", "ingress": "A", "mode": "local", "resource": "sse", "sequence": null, "range": false}
+{"time_ns": 1796618402182894000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402183942000, "event": "http", "ingress": "A", "mode": "local", "resource": "fetch", "sequence": null, "range": false}
+{"time_ns": 1796618402202836000, "event": "socks-connect", "ingress": "A", "host": "10.0.2.2", "port": 60937, "atyp": 1}
+{"time_ns": 1796618402205135000, "event": "http", "ingress": "A", "mode": "local", "resource": "direct", "sequence": null, "range": false}
+{"time_ns": 1796618402211691000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.aibrowser.invalid", "port": 443, "atyp": 3}
+{"time_ns": 1796618402217111000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402218086000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.aibrowser.invalid", "port": 443, "atyp": 3}
+{"time_ns": 1796618402222959000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402225544000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402227285000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402227554000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402228937000, "event": "socks-connect", "ingress": "A", "host": "blocked.7968901d0921.aibrowser.invalid", "port": 80, "atyp": 3}
+{"time_ns": 1796618402251883000, "event": "http", "ingress": "A", "mode": "local", "resource": "blocked", "sequence": null, "range": false}
+{"time_ns": 1796618402254443000, "event": "http", "ingress": "A", "mode": "local", "resource": "ws", "sequence": null, "range": false}
+{"time_ns": 1796618402254835000, "event": "http", "ingress": "A", "mode": "local", "resource": "media", "sequence": null, "range": true}
+{"time_ns": 1796618402257857000, "event": "http", "ingress": "A", "mode": "local", "resource": "rtc-hidden", "sequence": null, "range": false}
+{"time_ns": 1796618402262473000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402265660000, "event": "http", "ingress": "A", "mode": "local", "resource": "sw.js", "sequence": null, "range": false}
+{"time_ns": 1796618402281985000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402296605000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402297837000, "event": "tls-rejected", "ingress": "A", "reason": "SSLV3_ALERT_BAD_CERTIFICATE"}
+{"time_ns": 1796618402298816000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402301827000, "event": "tls-rejected", "ingress": "A", "reason": "SSLV3_ALERT_BAD_CERTIFICATE"}
+{"time_ns": 1796618402310716000, "event": "http", "ingress": "A", "mode": "local", "resource": "sse-message", "sequence": null, "range": false}
+{"time_ns": 1796618402333768000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402341387000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402342483000, "event": "http", "ingress": "A", "mode": "local", "resource": "block-arrived", "sequence": null, "range": false}
+{"time_ns": 1796618402348825000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402375479000, "event": "http", "ingress": "A", "mode": "local", "resource": "secure-fail", "sequence": null, "range": false}
+{"time_ns": 1796618402382221000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402383059000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402383678000, "event": "http", "ingress": "A", "mode": "local", "resource": "wss-fail", "sequence": null, "range": false}
+{"time_ns": 1796618402391055000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402392323000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402393157000, "event": "http", "ingress": "A", "mode": "local", "resource": "ws-open", "sequence": null, "range": false}
+{"time_ns": 1796618402403954000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402410219000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402417562000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402421401000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402456595000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402456639000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402485279000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402485321000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402496648000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402505206000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618402517103000, "event": "socks-connect", "ingress": "A", "host": "7968901d0921.localhost", "port": 80, "atyp": 3}
+{"time_ns": 1796618402518279000, "event": "http", "ingress": "A", "mode": "local", "resource": "sw-active", "sequence": null, "range": false}
+{"time_ns": 1796618402518725000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796618405525678000, "event": "websocket-ended", "ingress": "A", "mode": "local"}

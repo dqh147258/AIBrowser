@@ -1,0 +1,11 @@
+{
+  "node_A": 38,
+  "node_B": 0,
+  "direct_sentinel": 0,
+  "udp_sentinel": 0,
+  "clear_dns_packets_all_uids": 0,
+  "clear_dns_lines_with_run_id": 0,
+  "ipv6_packets_all_uids": 17,
+  "dot_packets_all_uids": 15,
+  "udp443_packets_all_uids": 0
+}

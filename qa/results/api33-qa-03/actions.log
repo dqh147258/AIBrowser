@@ -1,0 +1,23 @@
+1796615632.533 installed=bed939cc296ff507ee2522ba315f6956bfc0355e0151cd0819dfc046f7b02ed6 fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796615632.625 Unrestricted guest HTTP control status HTTP/1.1 200 OK
+1796615636.631 Cold launch existing QA configuration
+1796615642.052 Home after import: 规则分流暂不可用 | 代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理
+1796615642.052 Open mode full
+1796615642.052 Tap visible 添加应用 FAB
+1796615653.821 Tap 保存并添加应用
+1796615660.323 BrowserActivity opened QA-full-b8fdb570e0a7
+1796615664.954 Open mode local
+1796615664.954 Tap visible 添加应用 FAB
+1796615676.405 Tap 保存并添加应用
+1796615684.722 Card launch pending  代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | QA-full-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理 | 浏览器正在使用该 Profile，请返回后再试。
+1796615689.985 Card launch pending  代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | QA-full-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理 | 浏览器正在使用该 Profile，请返回后再试。
+1796615695.283 Card launch pending  代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | QA-full-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理 | 浏览器正在使用该 Profile，请返回后再试。
+1796615695.283 Cold launch existing QA configuration
+1796615702.091 BrowserActivity opened QA-local-b8fdb570e0a7
+1796615706.363 Cold launch existing QA configuration
+1796615713.010 BrowserActivity opened GPT
+1796615727.180 Public UI chatgpt.com {"chatgpt": true, "gemini": false, "just a moment": false, "sign in": false, "\u65e0\u6cd5": false, "error": false, "blocked": false}
+1796615728.364 Cold launch existing QA configuration
+1796615734.833 BrowserActivity opened Gemini
+1796615748.843 Public UI gemini.google.com {"chatgpt": false, "gemini": true, "just a moment": false, "sign in": false, "\u65e0\u6cd5": false, "error": false, "blocked": false}
+1796615750.007 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": ["direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-blocked@A", "ws-open@A", "ws@A", "wss-fail@A"], "rules": [], "local": ["direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-active@A", "sw.js@A", "ws-open@A", "ws@A", "wss-fail@A"]}

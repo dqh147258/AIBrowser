@@ -1,0 +1,10 @@
+{
+  "control": [
+    "direct@direct",
+    "secure@B",
+    "ws@B"
+  ],
+  "full": [],
+  "rules": [],
+  "local": []
+}

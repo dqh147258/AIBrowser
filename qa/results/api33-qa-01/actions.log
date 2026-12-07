@@ -1,0 +1,11 @@
+1796614860.879 Performing Streamed Install
+Success
+1796614862.802 installed=bed939cc296ff507ee2522ba315f6956bfc0355e0151cd0819dfc046f7b02ed6 fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796614862.909 Unrestricted guest HTTP control status HTTP/1.0 200 OK
+1796614867.961 Tap 打开导入
+1796614880.037 Tap 导入文本
+1796614888.631 Home after import: 规则分流暂不可用 | 代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理
+1796614888.631 Open mode full
+1796614888.631 Tap 添加应用
+1796614944.730 Visible labels: 规则分流暂不可用 | 代理核心启动失败。目前没有应用使用规则分流。 | 去处理 | GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理
+1796614944.731 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": [], "rules": [], "local": []}

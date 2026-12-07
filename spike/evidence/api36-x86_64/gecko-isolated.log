@@ -1,0 +1,55 @@
+Starting: Intent { cmp=app.aibrowser.localgecko.qa/app.aibrowser.localgecko.LocalProbe (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: app.aibrowser.localgecko.qa/app.aibrowser.localgecko.LocalProbe
+TotalTime: 760
+WaitTime: 767
+Complete
+12-07 11:17:09.759  7336  7336 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:17:09.760  7336  7336 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:17:09.760  7336  7336 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:17:09.760  7336  7348 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:09.761  7336  7349 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:09.761  7336  7336 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:09.764  7336  7336 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:17:09.765  7336  7336 I AIBrowserGecko: role=app.aibrowser.localgecko.qa isolated=false uid=10225 socketFence=true
+12-07 11:17:09.817  7336  7336 I AIBrowserGecko: LOCAL_ONLY
+12-07 11:17:09.839  7336  7336 I AIBrowserGecko: embeddedGeckoBuildId=20261130185826
+12-07 11:17:09.857  7336  7336 I GeckoRuntime: Adding debug configuration from: /data/user/0/app.aibrowser.localgecko.qa/files/prefs.yaml
+12-07 11:17:10.058  7363  7363 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:17:10.058  7363  7363 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:17:10.058  7363  7363 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:17:10.061  7363  7386 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.061  7363  7388 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.061  7363  7363 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.062  7363  7363 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:17:10.062  7363  7363 I AIBrowserGecko: role=app.aibrowser.localgecko.qa:crashhelper_disable_art_image_ isolated=false uid=10225 socketFence=true
+12-07 11:17:10.588  7437  7437 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:17:10.589  7437  7437 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:17:10.589  7437  7437 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:17:10.589  7437  7449 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.590  7437  7450 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.590  7437  7437 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.590  7437  7437 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:17:10.590  7437  7437 I AIBrowserGecko: role=app.aibrowser.localgecko.qa:isolatedTab_disable_art_image_0:org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab0:eb4d10122f62487c8e179038c524b509 isolated=true uid=99002 socketFence=true
+12-07 11:17:10.610  7418  7418 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:17:10.610  7418  7418 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:17:10.610  7418  7418 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:17:10.610  7418  7453 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.612  7418  7454 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.616  7418  7418 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:10.617  7418  7418 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:17:10.617  7418  7418 I AIBrowserGecko: role=app.aibrowser.localgecko.qa:gpu_disable_art_image_ isolated=false uid=10225 socketFence=true
+12-07 11:17:10.965  7336  7505 I AIBrowserGecko: SOCKS5 domain=gecko-probe.invalid port=80 request=/probe peerPid=7336 peerUid=10225
+12-07 11:17:10.969  7336  7336 I AIBrowserGecko: pageStop success=true
+12-07 11:17:11.053  7512  7512 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:17:11.053  7512  7512 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:17:11.053  7512  7512 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:17:11.053  7512  7531 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:11.054  7512  7532 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:11.055  7512  7512 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:11.056  7512  7512 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:17:11.056  7512  7512 I AIBrowserGecko: role=app.aibrowser.localgecko.qa:isolatedTab_disable_art_image_0:org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab0:c8ce12f2161c417dba8263e5493daf73 isolated=true uid=99003 socketFence=true
+12-07 11:17:11.209  7336  7553 I AIBrowserGecko: SOCKS5 domain=gecko-probe.invalid port=80 request=/token peerPid=7336 peerUid=10225
+12-07 11:17:11.215  7336  7336 I AIBrowserGecko: pageStop success=true
+12-07 11:17:11.215  7336  7336 I AIBrowserGecko: PASS_LOCAL_SOCKS_REMOTE_DNS_TITLE

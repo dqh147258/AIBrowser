@@ -1,0 +1,12 @@
+
+app.aibrowser.browser.BrowserProfileTest:...
+app.aibrowser.integration.BrowserFlowTest:.
+app.aibrowser.integration.SubscriptionImportTest:.
+app.aibrowser.proxy.runtime.ProxyRuntimeTest:...
+app.aibrowser.store.LibraryStoreTest:......
+
+Time: 22.151
+
+OK (14 tests)
+
+

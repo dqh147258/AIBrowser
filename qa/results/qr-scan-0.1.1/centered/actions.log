@@ -1,0 +1,5 @@
+1796625887.801 Tap 相机扫码
+1796625893.414 Camera returned a scan result to MainActivity.
+1796625899.108 Imported node visible: CameraQRVerified
+1796625899.108 Cold launch existing QA configuration
+1796625906.893 Cold start persisted the camera-imported fixture: CameraQRVerified

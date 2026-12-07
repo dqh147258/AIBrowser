@@ -1,0 +1,11 @@
+1796616310.184 installed=bed939cc296ff507ee2522ba315f6956bfc0355e0151cd0819dfc046f7b02ed6 fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796616310.283 Unrestricted guest HTTP control status HTTP/1.1 200 OK
+1796616314.509 AVD wire control {"node_A": 0, "node_B": 0, "direct_sentinel": 1, "udp_sentinel": 1, "clear_dns_packets_all_uids": 12, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 0, "dot_packets_all_uids": 15, "udp443_packets_all_uids": 0}
+1796616314.510 Cold launch existing QA configuration
+1796616320.047 Home after import: GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | QA-full-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | QA-full-ed3404e51852，账号 Profile：GPT，全代理 | 更多操作：QA-full-ed3404e51852 | 应用 | 代理状态：全代理已就绪；规则分流不可用：代理核心启动失败。打开代理管理 | 账号 Profile 管理
+1796616320.052 Open mode repeat
+1796616320.068 Tap visible 添加应用 FAB
+1796616332.144 Tap 保存并添加应用
+1796616341.245 BrowserActivity opened QA-repeat-5b006419463e
+1796616356.062 AVD wire repeat {"node_A": 150, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 24, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 31, "dot_packets_all_uids": 20, "udp443_packets_all_uids": 0}
+1796616356.063 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": [], "rules": [], "local": [], "repeat": ["direct@A", "fetch@A", "frame@A", "media@A", "page@A", "pulse@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-blocked@A", "ws-open@A", "ws@A", "wss-fail@A"]}

@@ -1,0 +1,183 @@
+{"time_ns": 1796630948347869000, "event": "start", "run": "6c75bd2f69d8", "host": "6c75bd2f69d8.aibrowser.invalid", "nodes": {"A": 28661, "B": 53252}, "http": 53251, "udp": 54202}
+{"time_ns": 1796630977472625000, "event": "socks-connect", "ingress": "A", "host": "gemini.google.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630977633253000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977671091000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977699286000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977726155000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977739530000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977769998000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977790466000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977799683000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977812962000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630977827841000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978597813000, "event": "socks-connect", "ingress": "A", "host": "gemini.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630978606799000, "event": "socks-connect", "ingress": "A", "host": "gemini.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630978609824000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978636892000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978679593000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978688941000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978710651000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978720477000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978720520000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978735509000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978747788000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978768039000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978773844000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978788044000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978803291000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978841198000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978846034000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978854204000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978879810000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978884623000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978892091000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978893655000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630978930855000, "event": "socks-connect", "ingress": "A", "host": "www.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630978930901000, "event": "socks-connect", "ingress": "A", "host": "www.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630978968764000, "event": "socks-connect", "ingress": "A", "host": "www.googletagmanager.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630978974057000, "event": "socks-connect", "ingress": "A", "host": "www.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630979180056000, "event": "public-stream-closed", "ingress": "A", "host": "www.gstatic.com", "client_bytes": 2457, "server_bytes": 5908}
+{"time_ns": 1796630979253507000, "event": "public-stream-closed", "ingress": "A", "host": "www.gstatic.com", "client_bytes": 2442, "server_bytes": 6931}
+{"time_ns": 1796630979919280000, "event": "socks-connect", "ingress": "A", "host": "www.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630979925885000, "event": "socks-connect", "ingress": "A", "host": "www.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630980179607000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980182172000, "event": "socks-connect", "ingress": "A", "host": "www.google.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630980207931000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980220561000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980239041000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980254423000, "event": "public-stream-closed", "ingress": "A", "host": "www.gstatic.com", "client_bytes": 2546, "server_bytes": 102804}
+{"time_ns": 1796630980264078000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980273512000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980283016000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980305071000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980307602000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980320960000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980333730000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980341184000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980345846000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980380847000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980387900000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980415824000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980417505000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980440962000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980444914000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980478401000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980486745000, "event": "socks-connect", "ingress": "A", "host": "gemini.google.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630980490231000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980516957000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980520370000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980526649000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980569194000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980593349000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980605005000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980624285000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980650035000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630980661919000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981259383000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981272131000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981281683000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981291932000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981306407000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981319707000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981337460000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981361618000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981419494000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981440047000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981900844000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981912638000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981919503000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981926477000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981934923000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981942200000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981949307000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981956907000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981964596000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630981972026000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982155784000, "event": "socks-connect", "ingress": "A", "host": "fonts.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630982163715000, "event": "socks-connect", "ingress": "A", "host": "fonts.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630982166459000, "event": "socks-connect", "ingress": "A", "host": "fonts.gstatic.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630982503434000, "event": "public-stream-closed", "ingress": "A", "host": "gemini.gstatic.com", "client_bytes": 2904, "server_bytes": 1426355}
+{"time_ns": 1796630982517751000, "event": "public-stream-closed", "ingress": "A", "host": "fonts.gstatic.com", "client_bytes": 2841, "server_bytes": 104540}
+{"time_ns": 1796630982561727000, "event": "public-stream-closed", "ingress": "A", "host": "fonts.gstatic.com", "client_bytes": 2536, "server_bytes": 345543}
+{"time_ns": 1796630982669888000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982691034000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982704148000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982719650000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982726209000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982745242000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982762624000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982771556000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982783123000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982791400000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630982804682000, "event": "socks-connect", "ingress": "A", "host": "www.google.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630983437238000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983444988000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983454774000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983464954000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983475483000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983493952000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983506109000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983517698000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983529798000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983561798000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983721632000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983730703000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983741063000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983749636000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983757614000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983770574000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983781751000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983796295000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983818440000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630983829193000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984254802000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984254972000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984280789000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984281579000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984291789000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984304992000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984306072000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984337348000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984380090000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984467478000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984475002000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984475470000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984484480000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984486905000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984495108000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984498622000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984514632000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984514867000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984528262000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630984532009000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630985726291000, "event": "socks-connect", "ingress": "A", "host": "lh3.googleusercontent.com", "port": 443, "atyp": 3}
+{"time_ns": 1796630985902499000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630985919481000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630985966610000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630985990425000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630986029894000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630986095332000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630986103548000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630986113161000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630986122812000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630986130590000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988074118000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988084507000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988095476000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988114567000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988151907000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988165480000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988179702000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988194236000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988202810000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630988215805000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796630989636598000, "event": "public-stream-closed", "ingress": "A", "host": "gemini.gstatic.com", "client_bytes": 57545, "server_bytes": 3173680}
+{"time_ns": 1796630989636691000, "event": "public-stream-closed", "ingress": "A", "host": "www.google.com", "client_bytes": 3070, "server_bytes": 4965}
+{"time_ns": 1796630989636754000, "event": "public-stream-closed", "ingress": "A", "host": "www.gstatic.com", "client_bytes": 3066, "server_bytes": 77870}
+{"time_ns": 1796630989636770000, "event": "public-stream-closed", "ingress": "A", "host": "gemini.google.com", "client_bytes": 9510, "server_bytes": 166386}
+{"time_ns": 1796630989637093000, "event": "public-stream-closed", "ingress": "A", "host": "www.gstatic.com", "client_bytes": 2911, "server_bytes": 165813}
+{"time_ns": 1796630989637108000, "event": "public-stream-closed", "ingress": "A", "host": "www.googletagmanager.com", "client_bytes": 2686, "server_bytes": 538782}
+{"time_ns": 1796630989642767000, "event": "public-stream-closed", "ingress": "A", "host": "fonts.gstatic.com", "client_bytes": 3396, "server_bytes": 1046202}
+{"time_ns": 1796630989643602000, "event": "public-stream-closed", "ingress": "A", "host": "gemini.google.com", "client_bytes": 22928, "server_bytes": 8877}
+{"time_ns": 1796630989643694000, "event": "public-stream-closed", "ingress": "A", "host": "www.google.com", "client_bytes": 3617, "server_bytes": 5284}
+{"time_ns": 1796630989644102000, "event": "public-stream-closed", "ingress": "A", "host": "lh3.googleusercontent.com", "client_bytes": 2482, "server_bytes": 11028}

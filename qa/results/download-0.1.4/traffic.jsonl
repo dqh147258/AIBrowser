@@ -1,0 +1,17 @@
+{"time_ns": 1796636445229268000, "event": "start", "run": "0bb04bdee977", "host": "0bb04bdee977.aibrowser.invalid", "nodes": {"A": 61619, "B": 63861}, "http": 63860, "udp": 65455}
+{"time_ns": 1796636453342809000, "event": "socks-connect", "ingress": "A", "host": "0bb04bdee977.aibrowser.invalid", "port": 80, "atyp": 3}
+{"time_ns": 1796636453347631000, "event": "controls", "ingress": "A", "path": "/start"}
+{"time_ns": 1796636453726837000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453764811000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453766942000, "event": "socks-connect", "ingress": "A", "host": "0bb04bdee977.aibrowser.invalid", "port": 80, "atyp": 3}
+{"time_ns": 1796636453784382000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453800029000, "event": "socks-connect", "ingress": "A", "host": "0bb04bdee977.aibrowser.invalid", "port": 80, "atyp": 3}
+{"time_ns": 1796636453805183000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453826625000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453855837000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453866724000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453915083000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453945156000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636453973133000, "event": "socks-rejected", "ingress": "A", "atyp": 3}
+{"time_ns": 1796636454426612000, "event": "socks-connect", "ingress": "A", "host": "0bb04bdee977.aibrowser.invalid", "port": 80, "atyp": 3}
+{"time_ns": 1796636454428286000, "event": "controls", "ingress": "A", "path": "/export"}

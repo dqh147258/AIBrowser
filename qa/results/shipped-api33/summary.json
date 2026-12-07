@@ -1,0 +1,40 @@
+{
+  "control": [
+    "direct@direct",
+    "secure@B",
+    "ws@B"
+  ],
+  "full": [
+    "block-arrived@A",
+    "blocked@A",
+    "direct@A",
+    "fetch@A",
+    "frame@A",
+    "media@A",
+    "page@A",
+    "rtc-hidden@A",
+    "secure-fail@A",
+    "sse-message@A",
+    "sse@A",
+    "sw-blocked@A",
+    "ws-open@A",
+    "ws@A",
+    "wss-fail@A"
+  ],
+  "rules": [
+    "direct@direct",
+    "fetch@direct",
+    "frame@direct",
+    "media@direct",
+    "page@direct",
+    "rtc-hidden@direct",
+    "sse-message@direct",
+    "sse@direct",
+    "sw-blocked@direct",
+    "ws-open@direct",
+    "ws@direct",
+    "wss-fail@direct"
+  ],
+  "local": [],
+  "repeat": []
+}

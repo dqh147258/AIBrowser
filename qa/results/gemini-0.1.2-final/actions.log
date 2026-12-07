@@ -1,0 +1,5 @@
+1796630948.348 Cold launch existing QA configuration
+1796630960.593 Tap 导入文本
+1796630966.104 Tap Gemini-render-QA
+1796630975.887 BrowserActivity opened Gemini
+1796630988.067 {'elapsed_seconds_after_open': 10.9, 'visible_site_markers': ['chat with', 'privacy', 'sign in', 'terms', 'where should we start'], 'relay_hosts': ['fonts.gstatic.com', 'gemini.google.com', 'gemini.gstatic.com', 'lh3.googleusercontent.com', 'www.google.com', 'www.googletagmanager.com', 'www.gstatic.com']}

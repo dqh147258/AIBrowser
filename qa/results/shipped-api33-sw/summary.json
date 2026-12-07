@@ -1,0 +1,28 @@
+{
+  "control": [
+    "direct@direct",
+    "secure@B",
+    "ws@B"
+  ],
+  "full": [],
+  "rules": [],
+  "local": [
+    "block-arrived@A",
+    "blocked@A",
+    "direct@A",
+    "fetch@A",
+    "frame@A",
+    "media@A",
+    "page@A",
+    "rtc-hidden@A",
+    "secure-fail@A",
+    "sse-message@A",
+    "sse@A",
+    "sw-active@A",
+    "sw.js@A",
+    "ws-open@A",
+    "ws@A",
+    "wss-fail@A"
+  ],
+  "repeat": []
+}

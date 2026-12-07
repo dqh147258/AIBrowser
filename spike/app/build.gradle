@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' version '8.10.1' }
+android {
+    namespace 'app.aibrowser.spike'
+    compileSdk 36
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId 'app.aibrowser.spike'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '1'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    sourceSets.main.java.srcDir "../../app/src/main/java/app/aibrowser/fence"
+    externalNativeBuild { cmake { path file('../../app/src/main/cpp/CMakeLists.txt'); version '3.22.1' } }
+    buildTypes {
+        release {
+            // Installable on the test device. Never use this signing setup for a product.
+            signingConfig signingConfigs.debug
+            debuggable false
+        }
+        qa { initWith release; applicationIdSuffix '.qa' }
+    }
+}

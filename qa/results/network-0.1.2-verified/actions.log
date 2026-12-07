@@ -1,0 +1,17 @@
+1796630338.718 installed=5b8e912cccab34a3f2bbd12e8bc1db58fa32002934a8064a41d9e56ff73fbb23 fingerprint=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796630339.768 Unrestricted guest HTTP control status HTTP/1.1 200 OK
+1796630345.343 AVD wire control {"node_A": 0, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 0, "dot_packets_all_uids": 0, "udp443_packets_all_uids": 0}
+1796630345.343 Cold launch existing QA configuration
+1796630351.249 Home after import: GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | 应用 | 代理状态：全代理已就绪；规则分流已就绪。打开代理管理 | 账号 Profile 管理 | 添加应用
+1796630351.250 Open mode full
+1796630351.309 Tap visible 添加应用 FAB
+1796630366.163 Tap 保存并添加应用
+1796630372.747 BrowserActivity opened QA-full-a213aac5a423
+1796630380.032 AVD wire full {"node_A": 0, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 0, "dot_packets_all_uids": 0, "udp443_packets_all_uids": 0}
+1796630380.032 Open mode rules
+1796630380.082 Tap visible 添加应用 FAB
+1796630392.828 Tap 按规则分流
+1796630395.326 Tap 保存并添加应用
+1796630401.936 BrowserActivity opened QA-rules-a213aac5a423
+1796630407.409 AVD wire rules {"node_A": 0, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 0, "dot_packets_all_uids": 0, "udp443_packets_all_uids": 0}
+1796630407.409 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": ["block-arrived@A", "blocked@A", "direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-blocked@A", "ws-open@A", "ws@A", "wss-fail@A"], "rules": ["direct@direct", "fetch@direct", "frame@direct", "media@direct", "page@direct", "rtc-hidden@direct", "sse-message@direct", "sse@direct", "sw-blocked@direct", "ws-open@direct", "ws@direct", "wss-fail@direct"], "local": [], "repeat": []}

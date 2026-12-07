@@ -1,0 +1,15 @@
+1796636566.454 Cold launch existing QA configuration
+1796636578.315 Tap 导入文本
+1796636583.992 Tap Controls-f34ca4f3e392
+1796636593.407 Tap visible 添加应用 FAB
+1796636605.497 Tap 保存并添加应用
+1796636614.014 BrowserActivity opened Controls-f34ca4f3e392
+1796636619.544 Tapped webpage QA Confirm
+1796636619.544 Tap 确定
+1796636627.137 Tapped webpage QA Text
+1796636627.137 Tap 确定
+1796636635.680 Tapped webpage QA Select
+1796636635.680 Tap Second
+1796636643.304 Tapped webpage QA Download
+1796636643.304 Tap 保存
+1796636646.374 Confirmed, text, select and one proxied download with session cookie passed

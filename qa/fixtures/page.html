@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>AIBrowser QA __MODE__</title>
+<h1>AIBrowser QA</h1><p id="result">__MODE__ · __RUN__</p>
+<iframe src="frame" title="Controlled subframe"></iframe>
+<script>
+const record = name => fetch(name, {cache:'no-store'}).catch(()=>{});
+record('fetch');
+record(typeof RTCPeerConnection === 'undefined' ? 'rtc-hidden' : 'rtc-exposed');
+if (typeof RTCPeerConnection !== 'undefined') {
+  const pc = new RTCPeerConnection({iceServers:[{urls:'stun:10.0.2.2:__UDP__'}]});
+  pc.createDataChannel('local-test');
+  pc.createOffer().then(offer=>pc.setLocalDescription(offer)).catch(()=>{});
+  setTimeout(()=>pc.close(), 5000);
+}
+fetch('media',{headers:{Range:'bytes=0-5'}}).catch(()=>{});
+fetch('http://10.0.2.2:__HTTP__/__RUN__/__MODE__/direct',{mode:'no-cors'}).catch(()=>{});
+if ('__MODE__'==='repeat') {
+  let seq=0;
+  const tick=setInterval(()=>{
+    fetch('http://10.0.2.2:__HTTP__/__RUN__/repeat/pulse?n='+ ++seq,{mode:'no-cors'}).catch(()=>{});
+    document.getElementById('result').textContent='Local timer '+seq;
+    if(seq>=60)clearInterval(tick);
+  },1000);
+}
+fetch('http://blocked.__HOST__/__RUN__/__MODE__/blocked',{mode:'no-cors'})
+  .then(()=>record('block-arrived')).catch(()=>record('block-failed'));
+const stream = new EventSource('sse');
+stream.onmessage=()=>{ record('sse-message'); stream.close(); };
+const ws = new WebSocket('ws://'+location.host+'/__RUN__/__MODE__/ws');
+ws.onmessage=()=>record('ws-open');
+ws.onerror=()=>record('ws-fail');
+const wss = new WebSocket('wss://__HOST__/__RUN__/__MODE__/ws');
+wss.onmessage=()=>record('wss-open');
+wss.onerror=()=>record('wss-fail');
+fetch('https://__HOST__/__RUN__/__MODE__/secure').then(()=>record('secure-ok')).catch(()=>record('secure-fail'));
+if (navigator.serviceWorker) {
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)
+    .then(reg=>reg.active.postMessage('probe')).catch(()=>record('sw-blocked'));
+} else record('sw-blocked');
+</script>

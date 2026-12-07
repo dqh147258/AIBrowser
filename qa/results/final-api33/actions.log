@@ -1,0 +1,26 @@
+1796617444.824 installed=8e2a178e6ba522a018bc0823aee06e48784b304b424bece3fbd420b8192a4e13 fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796617444.924 Unrestricted guest HTTP control status HTTP/1.1 200 OK
+1796617449.366 AVD wire control {"node_A": 0, "node_B": 0, "direct_sentinel": 1, "udp_sentinel": 1, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 1, "dot_packets_all_uids": 15, "udp443_packets_all_uids": 0}
+1796617449.366 Cold launch existing QA configuration
+1796617464.554 Tap 导入文本
+1796617470.113 Tap QA-5c3e200e0dab
+1796617484.487 Home after import: GPT，账号 Profile：GPT，全代理 | 更多操作：GPT | Gemini，账号 Profile：Gemini，全代理 | 更多操作：Gemini | QA-full-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-full-bf5350d93e12 | QA-local-bf5350d93e12，账号 Profile：GPT，全代理 | 更多操作：QA-local-bf5350d93e12 | QA-full-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | QA-full-ed3404e51852，账号 Profile：GPT，全代理 | 更多操作：QA-full-ed3404e51852 | QA-repeat-5b006419463e，账号 Profile：GPT，全代理 | 更多操作：QA-repeat-5b006419463e | 应用 | 代理状态：全代理已就绪；规则分流已就绪。打开代理管理 | 账号 Profile 管理 | 添加应用
+1796617484.487 Open mode full
+1796617484.510 Tap visible 添加应用 FAB
+1796617497.529 Tap 保存并添加应用
+1796617506.822 BrowserActivity opened QA-full-5c3e200e0dab
+1796617511.924 AVD wire full {"node_A": 47, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 19, "dot_packets_all_uids": 22, "udp443_packets_all_uids": 0}
+1796617511.925 Open mode rules
+1796617511.942 Tap visible 添加应用 FAB
+1796617524.807 Tap 按规则分流
+1796617530.065 Tap 保存并添加应用
+1796617541.382 Card launch pending  Profile：GPT，全代理 | 更多操作：QA-full-b8fdb570e0a7 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | 更多操作：QA-local-b8fdb570e0a7 | QA-full-ed3404e51852，账号 Profile：GPT，全代理 | 更多操作：QA-full-ed3404e51852 | QA-repeat-5b006419463e，账号 Profile：GPT，全代理 | 更多操作：QA-repeat-5b006419463e | QA-full-5c3e200e0dab，账号 Profile：GPT，全代理 | 更多操作：QA-full-5c3e200e0dab | QA-rules-5c3e200e0dab，账号 Profile：GPT，规则分流 | 更多操作：QA-rules-5c3e200e0dab | 应用 | 代理状态：全代理已就绪；规则分流已就绪。打开代理管理 | 账号 Profile 管理 | 浏览器正在使用该 Profile，请返回后再试。
+1796617544.672 BrowserActivity opened QA-rules-5c3e200e0dab
+1796617549.181 AVD wire rules {"node_A": 20, "node_B": 0, "direct_sentinel": 12, "udp_sentinel": 0, "clear_dns_packets_all_uids": 24, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 28, "dot_packets_all_uids": 39, "udp443_packets_all_uids": 0}
+1796617549.182 Open mode local
+1796617549.204 Tap visible 添加应用 FAB
+1796617561.885 Tap 保存并添加应用
+1796617573.234 Card launch pending 理 | QA-local-b8fdb570e0a7，账号 Profile：GPT，全代理 | QA-full-ed3404e51852，账号 Profile：GPT，全代理 | 更多操作：QA-full-ed3404e51852 | QA-repeat-5b006419463e，账号 Profile：GPT，全代理 | 更多操作：QA-repeat-5b006419463e | QA-full-5c3e200e0dab，账号 Profile：GPT，全代理 | 更多操作：QA-full-5c3e200e0dab | QA-rules-5c3e200e0dab，账号 Profile：GPT，规则分流 | 更多操作：QA-rules-5c3e200e0dab | QA-local-5c3e200e0dab，账号 Profile：GPT，全代理 | 更多操作：QA-local-5c3e200e0dab | 应用 | 代理状态：全代理已就绪；规则分流已就绪。打开代理管理 | 账号 Profile 管理 | 浏览器正在使用该 Profile，请返回后再试。
+1796617576.541 BrowserActivity opened QA-local-5c3e200e0dab
+1796617581.229 AVD wire local {"node_A": 38, "node_B": 0, "direct_sentinel": 0, "udp_sentinel": 0, "clear_dns_packets_all_uids": 12, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 25, "dot_packets_all_uids": 23, "udp443_packets_all_uids": 0}
+1796617581.230 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": ["block-arrived@A", "blocked@A", "direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-blocked@A", "ws-open@A", "ws@A", "wss-fail@A"], "rules": ["direct@direct", "fetch@direct", "frame@direct", "media@direct", "page@direct", "rtc-hidden@direct", "sse-message@direct", "sse@direct", "sw-blocked@direct", "ws-open@direct", "ws@direct", "wss-fail@direct"], "local": ["block-arrived@A", "blocked@A", "direct@A", "fetch@A", "frame@A", "media@A", "page@A", "rtc-hidden@A", "secure-fail@A", "sse-message@A", "sse@A", "sw-active@A", "sw.js@A", "ws-open@A", "ws@A", "wss-fail@A"], "repeat": []}

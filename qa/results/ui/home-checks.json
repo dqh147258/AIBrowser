@@ -1,0 +1,61 @@
+[
+  {
+    "screen": "home-360-light",
+    "labels": [
+      "还没有代理配置",
+      "导入 v2rayNG 分享链接、订阅或配置文件后，打开 App 会自动启动全代理和规则分流两个本机端口。现在也可以先整理下面的应用。",
+      "导入配置",
+      "GPT，账号 Profile：GPT，全代理",
+      "更多操作：GPT",
+      "Gemini，账号 Profile：Gemini，全代理",
+      "更多操作：Gemini",
+      "应用",
+      "尚未导入代理配置。打开导入",
+      "账号 Profile 管理"
+    ]
+  },
+  {
+    "screen": "home-360-dark",
+    "labels": [
+      "还没有代理配置",
+      "导入 v2rayNG 分享链接、订阅或配置文件后，打开 App 会自动启动全代理和规则分流两个本机端口。现在也可以先整理下面的应用。",
+      "导入配置",
+      "GPT，账号 Profile：GPT，全代理",
+      "更多操作：GPT",
+      "Gemini，账号 Profile：Gemini，全代理",
+      "更多操作：Gemini",
+      "应用",
+      "尚未导入代理配置。打开导入",
+      "账号 Profile 管理"
+    ]
+  },
+  {
+    "screen": "home-360-large-text",
+    "labels": [
+      "还没有代理配置",
+      "导入 v2rayNG 分享链接、订阅或配置文件后，打开 App 会自动启动全代理和规则分流两个本机端口。现在也可以先整理下面的应用。",
+      "导入配置",
+      "GPT，账号 Profile：GPT，全代理",
+      "更多操作：GPT",
+      "Gemini，账号 Profile：Gemini，全代理",
+      "应用",
+      "账号 Profile 管理",
+      "尚未导入代理配置。打开导入"
+    ]
+  },
+  {
+    "screen": "home-tablet",
+    "labels": [
+      "还没有代理配置",
+      "导入 v2rayNG 分享链接、订阅或配置文件后，打开 App 会自动启动全代理和规则分流两个本机端口。现在也可以先整理下面的应用。",
+      "导入配置",
+      "GPT，账号 Profile：GPT，全代理",
+      "更多操作：GPT",
+      "Gemini，账号 Profile：Gemini，全代理",
+      "更多操作：Gemini",
+      "应用",
+      "尚未导入代理配置。打开导入",
+      "账号 Profile 管理"
+    ]
+  }
+]

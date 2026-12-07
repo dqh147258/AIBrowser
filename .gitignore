@@ -1,0 +1,14 @@
+.DS_Store
+.gradle/
+.idea/
+.kotlin/
+.cxx/
+**/build/
+local.properties
+*.iml
+*.jks
+*.keystore
+.cmake/
+
+__pycache__/
+/artifacts/*.apk

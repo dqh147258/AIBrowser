@@ -1,0 +1,17 @@
+Starting: Intent { cmp=app.aibrowser.spike/.Launcher }
+Status: ok
+LaunchState: COLD
+Activity: app.aibrowser.spike/.ProbeActivity
+TotalTime: 672
+WaitTime: 674
+Complete
+12-07 11:16:57.060  6666  6666 I AIBrowserFence: phase=attach pid=6666 uid=10222
+12-07 11:16:57.061  6666  6666 I AIBrowserFence: phase=control v4tcp=0 v4udp=0 v6tcp=0 v6udp=0
+12-07 11:16:57.062  6666  6666 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:16:57.062  6666  6666 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:16:57.062  6666  6666 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:16:57.062  6666  6680 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:16:57.063  6666  6681 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:16:57.063  6666  6666 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:16:57.063  6666  6666 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:16:57.065  6666  6666 I AIBrowserFence: socketProbesPassed=true

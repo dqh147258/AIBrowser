@@ -1,0 +1,11 @@
+{"time_ns": 1796630209006348000, "event": "start", "run": "2f40aa959c2b", "host": "2f40aa959c2b.aibrowser.invalid", "nodes": {"A": 28661, "B": 61165}, "http": 61164, "udp": 63386}
+{"time_ns": 1796630209009371000, "event": "socks-connect", "ingress": "B", "host": "2f40aa959c2b.aibrowser.invalid", "port": 443, "atyp": 3}
+{"time_ns": 1796630209012060000, "event": "tls-established", "ingress": "B"}
+{"time_ns": 1796630209012394000, "event": "http", "ingress": "B", "mode": "control", "resource": "secure", "sequence": null, "range": false}
+{"time_ns": 1796630209013164000, "event": "socks-connect", "ingress": "B", "host": "2f40aa959c2b.aibrowser.invalid", "port": 443, "atyp": 3}
+{"time_ns": 1796630209014512000, "event": "tls-established", "ingress": "B"}
+{"time_ns": 1796630209014743000, "event": "http", "ingress": "B", "mode": "control", "resource": "ws", "sequence": null, "range": false}
+{"time_ns": 1796630209014923000, "event": "host-tls-wss-controls-passed"}
+{"time_ns": 1796630209015127000, "event": "websocket-ended", "ingress": "B", "mode": "control"}
+{"time_ns": 1796630209373672000, "event": "http", "ingress": "direct", "mode": "control", "resource": "direct", "sequence": null, "range": false}
+{"time_ns": 1796630211402338000, "event": "udp-control"}

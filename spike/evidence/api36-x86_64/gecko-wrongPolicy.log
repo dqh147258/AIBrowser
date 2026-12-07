@@ -1,0 +1,18 @@
+Starting: Intent { cmp=app.aibrowser.localgecko.qa/app.aibrowser.localgecko.LocalProbe (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: app.aibrowser.localgecko.qa/app.aibrowser.localgecko.LocalProbe
+TotalTime: 904
+WaitTime: 906
+Complete
+12-07 11:17:17.145  7955  7955 I AIBrowserFence: phase=beforeNNP inheritedSeccomp=2 errno=0
+12-07 11:17:17.147  7955  7955 I AIBrowserFence: phase=beforeTSYNC nnp=1 syscall=317
+12-07 11:17:17.147  7955  7955 I AIBrowserFence: phase=afterTSYNC result=0 errno=0
+12-07 11:17:17.148  7955  7967 I AIBrowserFence: phase=existingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:17.149  7955  7968 I AIBrowserFence: phase=newThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:17.149  7955  7955 I AIBrowserFence: phase=callingThread v4tcp=1 v4udp=1 v6tcp=1 v6udp=1 unix=0
+12-07 11:17:17.150  7955  7955 I AIBrowserFence: phase=fdSnapshot unix=2 otherOrUnknown=0 clean=1
+12-07 11:17:17.150  7955  7955 I AIBrowserGecko: role=app.aibrowser.localgecko.qa isolated=false uid=10225 socketFence=true
+12-07 11:17:17.176  7955  7955 I AIBrowserGecko: LOCAL_ONLY
+12-07 11:17:17.229  7955  7955 I AIBrowserGecko: embeddedGeckoBuildId=20261130185826
+12-07 11:17:17.231  7955  7955 I AIBrowserGecko: BLOCKED_CONFIG_PRECHECK

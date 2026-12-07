@@ -1,0 +1,8 @@
+1796616526.188 installed=bed939cc296ff507ee2522ba315f6956bfc0355e0151cd0819dfc046f7b02ed6 fingerprint=google/sdk_gphone64_x86_64/emu64x:13/TE1A.220922.010/9219351:userdebug/dev-keys flags=['pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]']
+1796616526.352 Unrestricted guest HTTP control status HTTP/1.1 200 OK
+1796616530.595 AVD wire control {"node_A": 0, "node_B": 0, "direct_sentinel": 1, "udp_sentinel": 1, "clear_dns_packets_all_uids": 0, "clear_dns_lines_with_run_id": 0, "ipv6_packets_all_uids": 4, "dot_packets_all_uids": 15, "udp443_packets_all_uids": 0}
+1796616530.595 Cold launch existing QA configuration
+1796616553.334 Tap 导入文本
+1796616562.093 Tap QA-6cb8796399a1-B
+1796616622.866 Visible labels: 当前目标节点 | QA-3be9f7163ff4 | SOCKS | 手动导入 | v2rayNG WHITE 2.3.15／geo 202612062204 | 全代理 | FULL | 已就绪 | 本机端口 | 127.0.0.1:42135 | 全部网页流量直经上游代理，不应用分流例外 | 重试全代理 | 按规则分流 | RULES | 已阻止 | 本机端口 | 未开放 | 规则来源：v2rayNG WHITE 2.3.15／geo 202612062204 | 本机代理核心启动失败或异常退出，请点击重试或切换其他节点。 | 错误码：CORE_FAILED | 重试分流 | 规则生效来源：v2rayNG WHITE 2.3.15／geo 202612062204 | 按原序首次匹配：阻断 UDP/443 → Google 代理 → 私有地址与国内 DNS/国内 IP 与域名直连 → 其余默认代理。全代理端全程不应用该预设。 | 返回 | 代理与网络配置
+1796616622.867 HTTP resources: {"control": ["direct@direct", "secure@B", "ws@B"], "full": [], "rules": [], "local": [], "repeat": []}

@@ -1,0 +1,18 @@
+{
+  "elapsed_seconds_after_open": 9.9,
+  "visible_site_markers": [
+    "chat with",
+    "privacy",
+    "sign in",
+    "terms"
+  ],
+  "relay_hosts": [
+    "fonts.gstatic.com",
+    "gemini.google.com",
+    "gemini.gstatic.com",
+    "lh3.googleusercontent.com",
+    "www.google.com",
+    "www.googletagmanager.com",
+    "www.gstatic.com"
+  ]
+}

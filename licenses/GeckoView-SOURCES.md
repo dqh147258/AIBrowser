@@ -1,0 +1,5 @@
+# GeckoView source and AIBrowser changes
+
+AIBrowser includes GeckoView `161.0.20261130185826` from Mozilla release revision `7a5e357cc05ed44e67d9b67ab2b68a53af1df835`. The original AAR has SHA-256 `06b8b6b032964c99a7a73ef35efb15f9aca1239ee5c771f59cf3873e9da84e47`. GeckoView's Mozilla Public License 2.0 is included in `GeckoView-MPL-2.0.txt`. [Mozilla source tree](https://hg.mozilla.org/releases/mozilla-release/rev/7a5e357cc05ed44e67d9b67ab2b68a53af1df835) · [Release source archive](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/161.0.20261130185826/geckoview-161.0.20261130185826-sources.jar)
+
+AIBrowser suppresses the three unconditional Android debug logs of full page URIs in the GeckoSession navigation, process-hang, and progress event handlers. `GeckoView-URI-logging.patch` is the corresponding source change to `GeckoSession.java`. The application build applies that change to the three log call sites in the verified official AAR through `GeckoUriLogFilter` in `app/build.gradle.kts`. The event handling and native Gecko engine retain their upstream behavior.

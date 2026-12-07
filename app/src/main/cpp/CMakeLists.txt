@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(aibrowser_fence C)
+add_library(aibrowser_fence SHARED network_fence.c)
+target_compile_options(aibrowser_fence PRIVATE -Wall -Wextra -Werror)
+target_link_options(aibrowser_fence PRIVATE "-Wl,-z,max-page-size=16384")
+target_link_libraries(aibrowser_fence log)

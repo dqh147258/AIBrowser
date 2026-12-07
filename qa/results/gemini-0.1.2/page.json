@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds_after_open": 5.9,
+  "visible_site_markers": [
+    "sign in"
+  ],
+  "relay_hosts": [
+    "gemini.google.com",
+    "gemini.gstatic.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+  ]
+}

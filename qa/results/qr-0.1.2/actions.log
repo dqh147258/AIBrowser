@@ -1,0 +1,5 @@
+1796631140.126 Cold launch existing QA configuration
+1796631146.621 Tap 相机扫码
+1796631155.282 Camera decoded the synthetic QR and CameraQRVerified is present in the node list
+1796631155.283 Cold launch existing QA configuration
+1796631162.965 Camera-imported node persisted across cold launch

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.aibrowser.spike.qa"
+    android:versionCode="1"
+    android:versionName="1" >
+
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="36" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name="app.aibrowser.spike.ProbeApplication"
+        android:allowBackup="false"
+        android:extractNativeLibs="false"
+        android:label="AIBrowser network probe" >
+        <activity
+            android:name="app.aibrowser.spike.Launcher"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="app.aibrowser.spike.ProbeActivity"
+            android:exported="false"
+            android:process=":probe" />
+    </application>
+
+</manifest>
