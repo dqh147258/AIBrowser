@@ -170,45 +170,19 @@ class BrowserFlowTest {
                         ParcelFileDescriptor.AutoCloseInputStream(
                             instrument.uiAutomation.executeShellCommand("input keyevent KEYCODE_HOME"),
                         ).use { it.readBytes() }
-                        val paused = withTimeoutOrNull(15_000) {
-                            core.state.first { it.full == ModeState.Paused && it.rules == ModeState.Paused }
-                        }
-                        assertNotNull("Both proxy modes must pause on Home. Observed ${core.state.value}", paused)
-                        assertEquals("Browser PID while both proxy modes are paused", originalPid, browserPid())
-                        // Let requests already accepted by the fixture finish recording before measuring the pause.
-                        delay(250)
-                        val pausedHeartbeats = server.requests.filter { it.path.startsWith(heartbeatPrefix) }
-                        delay(1_000)
-                        assertEquals(
-                            "No new browser heartbeat reaches its upstream while paused",
-                            pausedHeartbeats.size,
-                            server.requests.count { it.path.startsWith(heartbeatPrefix) },
-                        )
-
+                        delay(1_200) // Exceed the launcher's visibility grace period.
+                        val backgroundCount = server.requests.count { it.path.startsWith(heartbeatPrefix) }
+                        val nextHeartbeat = withTimeoutOrNull(25_000) {
+                            while (server.requests.count { it.path.startsWith(heartbeatPrefix) } <= backgroundCount) delay(100)
+                            server.requests.last { it.path.startsWith(heartbeatPrefix) }
+                        } ?: error("No proxied heartbeat from the background document")
+                        assertEquals("Background document identity", heartbeatPrefix + document, nextHeartbeat.path.substringBeforeLast('/'))
+                        assertEquals("Full proxy epoch on Home", priorFull, (core.state.value.full as ModeState.Ready).epoch)
+                        assertEquals("Rules proxy epoch on Home", priorRules, (core.state.value.rules as ModeState.Ready).epoch)
                         task.moveToFront()
-                        val resumed = withTimeoutOrNull(35_000) {
-                            core.state.first {
-                                val full = it.full as? ModeState.Ready
-                                val rules = it.rules as? ModeState.Ready
-                                full != null && full.epoch != priorFull && rules != null && rules.epoch != priorRules
-                            }
+                        withTimeout(20_000) {
+                            while (server.requests.last { it.path.startsWith(heartbeatPrefix) } == nextHeartbeat) delay(100)
                         }
-                        assertNotNull("Both proxy modes must get fresh epochs on return. Observed ${core.state.value}", resumed)
-                        val restored = withTimeoutOrNull(20_000) {
-                            var request: OriginRequest? = null
-                            while (request == null) {
-                                request = server.requests.filter { it.path.startsWith(heartbeatPrefix) }
-                                    .getOrNull(pausedHeartbeats.size)
-                                if (request == null) delay(100)
-                            }
-                            request
-                        } ?: error("No resumed Internet request from the existing document after Home")
-                        assertEquals("Document-only marker after Home", heartbeatPrefix + document, restored.path.substringBeforeLast('/'))
-                        assertTrue(
-                            "The resumed document continues its JavaScript heartbeat sequence",
-                            restored.path.substringAfterLast('/').toInt() >
-                                pausedHeartbeats.last().path.substringAfterLast('/').toInt(),
-                        )
                         assertEquals("Browser PID after Home", originalPid, browserPid())
                         assertEquals("Shared document GET count after Home", 1, server.requests.count { it.path == "/shared" })
                     }

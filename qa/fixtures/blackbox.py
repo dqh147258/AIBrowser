@@ -161,6 +161,8 @@ class Device:
                 x,y,x2,y2 = map(int,re.findall(r"-?\d+",card.get("bounds")))
             self.adb("shell","input","tap",x+(x2-x)//5,y+(y2-y)//3)
             time.sleep(1.1)
+            if "permissioncontroller" in self.focused():
+                self.tap(self.find(lambda n: n.get("resource-id", "").endswith(":id/permission_allow_button")))
             if "BrowserActivity" in self.focused():
                 self.note("BrowserActivity opened " + name)
                 return
@@ -171,7 +173,8 @@ class Device:
 
     def return_home(self):
         if "BrowserActivity" in self.focused():
-            self.adb("shell","input","keyevent","KEYCODE_BACK")
+            self.click("浏览器菜单")
+            self.click("关闭", exact=True)
         time.sleep(1)
         if "MainActivity" not in self.focused(): self.cold_home()
 

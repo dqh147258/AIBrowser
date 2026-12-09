@@ -40,9 +40,11 @@ internal class BrowserSessionHost(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val pages = mutableListOf<Page>()
     private val formPrompts = BrowserFormPrompts()
-    private val downloads = BrowserDownloads(scope, ::message)
-    private val documents = BrowserDocuments(context, scope) { activity }
+    private val downloads = BrowserDownloads(context, scope, ::message)
+    private val documents = BrowserDocuments(context, scope, ::message) { activity }
     private var activity: BrowserActivity? = null
+    var taskId = -1
+        private set
     private var profile: ProfileHandle? = null
     private var config: File? = null
     private var runtime: GeckoRuntime? = null
@@ -50,12 +52,13 @@ internal class BrowserSessionHost(
     private var checkTimeout: Job? = null
     private var coordinator: IBrowserCoordinator? = null
     private var visible = false
-    private var registered = false
+    private var serviceStarted = false
+    private var serviceLimited = false
     private var bound = false
     private var started = false
     private var ended = false
     private var terminal = false
-    private var seq = 0L
+    val closingOrFailed get() = ended || terminal
     private var epoch = ""
     private var proofAccepted = false
     private var phase = "STARTING"
@@ -68,7 +71,7 @@ internal class BrowserSessionHost(
         }
 
         override fun onEnded() {
-            scope.launch { end(notify = false) }
+            scope.launch { if (!terminal || !visible) end(notify = false) }
         }
     }
 
@@ -78,9 +81,9 @@ internal class BrowserSessionHost(
             val remote = IBrowserCoordinator.Stub.asInterface(service)
             coordinator = remote
             scope.launch {
-                registered = remoteCall { remote.registerBrowser(launch.lease.nonce, callback) } == true
+                val registered = remoteCall { remote.registerBrowser(launch.lease.nonce, callback) } == true
                 if (ended) return@launch
-                if (!registered) fail("STALE_LEASE") else reportVisibility()
+                if (!registered) fail("STALE_LEASE")
             }
         }
 
@@ -91,6 +94,7 @@ internal class BrowserSessionHost(
 
     fun attach(window: BrowserActivity) {
         activity = window
+        taskId = window.taskId
         runtime?.configurationChanged(window.resources.configuration)
         display()
         if (started) return
@@ -119,7 +123,8 @@ internal class BrowserSessionHost(
     fun detach(window: BrowserActivity) {
         if (activity !== window) return
         formPrompts.cancelForActivity(window)
-        downloads.cancel()
+        if (window.isFinishing) documents.cancel() else documents.detach()
+        if (window.isFinishing) downloads.cancelPicker()
         window.detachGecko()
         activity = null
     }
@@ -127,21 +132,35 @@ internal class BrowserSessionHost(
     fun setVisible(window: BrowserActivity, shown: Boolean) {
         if (activity !== window || ended) return
         visible = shown
-        if (!shown) cancelPageInteractions()
-        reportVisibility()
-        if (shown) deliverDocuments()
+        if (shown) {
+            if (!terminal && !serviceStarted) {
+                runCatching {
+                    window.startForegroundService(Intent(window, BrowserSessionService::class.java))
+                }.onSuccess { serviceStarted = true }
+                    .onFailure { serviceUnavailable() }
+            }
+            if (ready) documents.showSources()
+            downloads.showPicker(window)
+            deliverDocuments()
+        } else {
+            formPrompts.cancel()
+            if (terminal) end()
+        }
     }
 
-    private fun reportVisibility() {
-        val remote = coordinator ?: return
-        if (!registered || ended) return
-        val sequence = ++seq
-        val shown = visible
-        scope.launch {
-            if (remoteCall { remote.reportVisible(launch.lease.nonce, callback.asBinder(), sequence, shown); true } != true) {
-                fail("STALE_LEASE")
-            }
-        }
+    fun reopenIntent() = Intent(context, BrowserActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        .putExtra(BrowserActivity.EXTRA_LAUNCH, launch)
+        .putExtra(BrowserActivity.EXTRA_PROFILE_NAME, profileName)
+
+    fun serviceUnavailable() {
+        serviceLimited = true
+        display()
+    }
+
+    private fun stopSessionService() {
+        if (serviceStarted) BrowserSessionService.stopWhenPromoted()
+        serviceStarted = false
     }
 
     fun retry() {
@@ -171,6 +190,7 @@ internal class BrowserSessionHost(
     }
 
     fun selectedDocuments(requestCode: Int, resultCode: Int, data: Intent?) {
+        downloads.completeFromPicker(requestCode, resultCode, data)
         documents.completeFromPicker(requestCode, resultCode, data)
         deliverDocuments()
     }
@@ -178,7 +198,9 @@ internal class BrowserSessionHost(
     fun end(notify: Boolean = true) {
         if (ended) return
         ended = true
-        cancelPageInteractions()
+        stopSessionService()
+        formPrompts.cancel()
+        downloads.cancel()
         documents.cancel()
         closeProbe()
         if (notify) {
@@ -186,6 +208,7 @@ internal class BrowserSessionHost(
             if (remote != null) scope.launch { remoteCall { remote.end(launch.lease.nonce) } }
         }
         activity?.detachGecko()
+        activity?.setResult(android.app.Activity.RESULT_OK, Intent().putExtra(BrowserActivity.EXTRA_CLOSED_LEASE, launch.lease.nonce))
         activity?.finish()
         for (page in pages.asReversed()) {
             runCatching { page.session.flushSessionState() }
@@ -202,9 +225,9 @@ internal class BrowserSessionHost(
             Process.killProcess(Process.myPid())
             return
         }
-        engine.setDelegate(::finishEngineProcess)
-        runCatching { engine.shutdown() }
         scope.launch {
+            engine.setDelegate(::finishEngineProcess)
+            runCatching { engine.shutdown() }
             delay(4_000)
             finishEngineProcess()
         }
@@ -217,7 +240,10 @@ internal class BrowserSessionHost(
 
     private fun networkChanged(next: String, error: String, nextEpoch: String) {
         if (ended || terminal) return
-        if (next != "READY") cancelPageInteractions()
+        if (next != "READY") {
+            documents.cancel()
+            cancelPageInteractions()
+        }
         when (next) {
             "CHECKING" -> {
                 if (nextEpoch.isEmpty() || (phase == next && nextEpoch == epoch && probe != null)) return
@@ -401,14 +427,12 @@ internal class BrowserSessionHost(
             override fun onCloseRequest(s: GeckoSession) { removePopup(s) }
             override fun onExternalResponse(s: GeckoSession, response: WebResponse) {
                 val window = activity
-                if (window == null || !ready || !visible || pages.lastOrNull() !== page) {
+                if (!ready || pages.lastOrNull() !== page) {
                     runCatching { response.body?.close() }
                     return
                 }
-                val source = page.lastUrl
-                downloads.offer(window, response) {
-                    ready && visible && activity === window && pages.lastOrNull() === page && source == page.lastUrl
-                }
+                downloads.offer(response)
+                if (visible && window != null) downloads.showPicker(window)
             }
             override fun onCrash(s: GeckoSession) = fail("BROWSER_STOPPED")
             override fun onKill(s: GeckoSession) = fail("BROWSER_STOPPED")
@@ -486,7 +510,7 @@ internal class BrowserSessionHost(
                 GeckoResult.fromValue(prompt.confirm(AllowOrDeny.DENY))
 
             override fun onFilePrompt(s: GeckoSession, prompt: PromptDelegate.FilePrompt): GeckoResult<PromptDelegate.PromptResponse> =
-                if (ready && pages.lastOrNull()?.session === s) documents.request(s, prompt)
+                if (visible && ready && pages.lastOrNull()?.session === s) documents.request(s, prompt)
                 else GeckoResult.fromValue(prompt.dismiss())
 
             override fun onFolderUploadPrompt(s: GeckoSession, prompt: PromptDelegate.FolderUploadPrompt): GeckoResult<PromptDelegate.PromptResponse> =
@@ -522,15 +546,15 @@ internal class BrowserSessionHost(
     private fun deliverDocuments() {
         val uploadRoot = profile?.uploads ?: return
         val session = pages.lastOrNull()?.session ?: return
-        if (visible && ready) {
-            documents.deliver(uploadRoot, session) { visible && ready && pages.lastOrNull()?.session === session }
+        if (ready) {
+            documents.deliver(uploadRoot, session) { ready && pages.lastOrNull()?.session === session }
         }
     }
 
     private fun fail(error: String) {
         if (ended || terminal) return
-        val mustRevoke = proofAccepted
         terminal = true
+        stopSessionService()
         cancelPageInteractions()
         proofAccepted = false
         phase = "BLOCKED"
@@ -538,10 +562,9 @@ internal class BrowserSessionHost(
         closeProbe()
         documents.cancel()
         display()
-        if (mustRevoke) {
-            val remote = coordinator
-            if (remote != null) scope.launch { remoteCall { remote.end(launch.lease.nonce) } }
-        }
+        val remote = coordinator
+        if (remote != null) scope.launch { remoteCall { remote.end(launch.lease.nonce) } }
+        if (!visible) end()
     }
 
     private fun message(value: String) {
@@ -561,7 +584,7 @@ internal class BrowserSessionHost(
             mask = !ready || page == null,
             phase = phase,
             code = code,
-            notice = notice,
+            notice = notice.ifEmpty { if (serviceLimited) "系统限制了后台运行" else "" },
             retryable = !terminal && phase == "BLOCKED" && code != "FENCE_UNAVAILABLE",
         )
         window.setSiteFullscreen(ready && page?.fullscreen == true)

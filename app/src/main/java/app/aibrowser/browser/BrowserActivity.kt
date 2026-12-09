@@ -21,6 +21,12 @@ import org.mozilla.geckoview.GeckoSession
 import org.mozilla.geckoview.GeckoView
 
 class BrowserActivity : ComponentActivity() {
+    private val notificationPermission = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted && host?.closingOrFailed == false) BrowserSessionService.refreshNotification()
+    }
+
     private var host: BrowserSessionHost? = null
     private var browserView: GeckoView? = null
     private var siteFullscreen = false
@@ -34,7 +40,8 @@ class BrowserActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (chrome.dismissMenu()) return
-                if (host?.navigatesBack() != true) closeWindow()
+                if (host?.closingOrFailed != false) closeWindow()
+                else if (host?.navigatesBack() != true) moveTaskToBack(true)
             }
         })
         val launch = launchSnapshot()
@@ -57,13 +64,24 @@ class BrowserActivity : ComponentActivity() {
             finish()
             return
         }
-        if (existing != null && existing.launch != launch) {
+        if (existing != null && (existing.launch != launch || existing.closingOrFailed)) {
             chrome.showError("PROFILE_BUSY")
             return
         }
         val profileName = intent.getStringExtra(EXTRA_PROFILE_NAME)?.take(160)
         host = (existing ?: BrowserSessionHost(applicationContext, launch, profileName).also { activeHost = it })
             .also { it.attach(this) }
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        if (Build.VERSION.SDK_INT < 33 || host?.closingOrFailed != false) return
+        val prefs = getSharedPreferences("browser_notifications", MODE_PRIVATE)
+        val permission = android.Manifest.permission.POST_NOTIFICATIONS
+        if (!prefs.getBoolean("requested", false) && checkSelfPermission(permission) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            prefs.edit().putBoolean("requested", true).apply()
+            notificationPermission.launch(permission)
+        }
     }
 
     override fun onStart() {
@@ -79,7 +97,6 @@ class BrowserActivity : ComponentActivity() {
     override fun onDestroy() {
         chrome.dismissMenu()
         val session = host
-        if (isFinishing) session?.end()
         session?.detach(this)
         host = null
         super.onDestroy()
@@ -170,6 +187,8 @@ class BrowserActivity : ComponentActivity() {
         const val EXTRA_LAUNCH = "launch"
         const val EXTRA_PROFILE_NAME = "profileName"
         const val EXTRA_RECOVER_ENTRY = "recover_entry"
-        private var activeHost: BrowserSessionHost? = null
+        const val EXTRA_CLOSED_LEASE = "closed_lease"
+        internal var activeHost: BrowserSessionHost? = null
+            private set
     }
 }

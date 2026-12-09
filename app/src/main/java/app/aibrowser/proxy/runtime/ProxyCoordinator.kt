@@ -229,6 +229,7 @@ class ProxyCoordinator(
         session.callback = callback
         session.death = death
         session.pid = pid
+        updateVisibility()
         val mode = session.launch.lease.mode
         if (!refreshBridge(mode)) {
             when (val state = modeState(mode)) {
@@ -266,14 +267,6 @@ class ProxyCoordinator(
         refreshBridge(session.launch.lease.mode)
     }
 
-    internal fun reportBrowserVisible(nonce: String, client: IBinder, seq: Long, visible: Boolean, uid: Int, pid: Int) = enqueue {
-        val session = matchingBrowser(nonce, uid, pid) ?: return@enqueue
-        if (session.client == client && (session.visibility == null || seq > session.visibility!!.seq)) {
-            session.visibility = Visibility(seq, visible)
-            updateVisibility()
-        }
-    }
-
     internal fun retryBrowser(nonce: String, uid: Int, pid: Int) = enqueue {
         val session = matchingBrowser(nonce, uid, pid) ?: return@enqueue
         val current = mutableState.value
@@ -289,7 +282,7 @@ class ProxyCoordinator(
         }
     }
 
-    internal fun endBrowser(nonce: String, uid: Int, pid: Int) = enqueue {
+    internal suspend fun endBrowser(nonce: String, uid: Int, pid: Int) = exchange {
         matchingBrowser(nonce, uid, pid)?.let { endBrowser(it) }
     }
 
@@ -317,9 +310,13 @@ class ProxyCoordinator(
         }
         if (activeAcquire != null) throw RuntimeFailure("PROFILE_BUSY")
 
-        // Retain a single browser session: stop and revoke any previous session first.
+        // Reattach a launcher task recreated while its browser session was in the background.
         val old = browser
         if (old != null) {
+            if (!old.ending && old.client?.isBinderAlive == true && isSessionBindingValid(old)) {
+                if (old.launch.lease.entryId == entryId) return AcquireStep.Granted(old.launch)
+                throw RuntimeFailure("BROWSER_OPEN")
+            }
             revokeBrowser(old)
             if (!verifier.hasExited(old.launch, old.pid)) {
                 if (old.pinned && pinnedOverride?.selectionId == old.selectionId) {
@@ -774,9 +771,11 @@ class ProxyCoordinator(
         startPausedModes()
     }
 
+    private fun needsProxy(): Boolean =
+        localVisibility.values.any { it.visible } || browser?.ending == false
+
     private suspend fun updateVisibility() {
-        val visible = localVisibility.values.any { it.visible } || browser?.visibility?.visible == true
-        if (visible) {
+        if (needsProxy()) {
             pause?.cancel()
             pause = null
             if (!foreground) {
@@ -793,7 +792,7 @@ class ProxyCoordinator(
                 delay(500)
                 enqueue {
                     pause = null
-                    if (localVisibility.values.none { it.visible } && browser?.visibility?.visible != true) {
+                    if (!needsProxy()) {
                         foreground = false
                         pauseModes(failAcquire = true)
                     }
@@ -866,7 +865,6 @@ class ProxyCoordinator(
         if (!session.ending) runCatching { session.callback?.onEnded() }
         session.ending = true
         session.digest = null
-        session.visibility = null
         closeBridge()
     }
 
@@ -974,7 +972,6 @@ class ProxyCoordinator(
         var callback: IBrowserEvents? = null
         var death: IBinder.DeathRecipient? = null
         var pid: Int? = null
-        var visibility: Visibility? = null
         var digest: String? = null
         var proof: String? = null
         @Volatile var ending = false

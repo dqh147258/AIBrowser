@@ -49,6 +49,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!isTaskRoot && intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)) {
+            // Launchers may push a second MainActivity above the background browser task.
+            finish()
+            return
+        }
         setContent { AIBrowserTheme { Library() } }
     }
     override fun onStart() {
@@ -174,11 +179,11 @@ class MainActivity : ComponentActivity() {
             } catch (e: Exception) { notify(humanError(e)) }
         }
         var previousEntry by rememberSaveable { mutableStateOf<String?>(null) }
-        var previousLease by rememberSaveable { mutableStateOf<String?>(null) }
         var restoreEntry by rememberSaveable { mutableStateOf<String?>(null) }
         val browser = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            previousLease?.let(coordinator::end)
-            previousLease = null
+            if (result.resultCode == RESULT_OK) {
+                result.data?.getStringExtra("closed_lease")?.let(coordinator::end)
+            }
             val recovered = result.data?.getStringExtra("recover_entry")
             if (result.resultCode == RESULT_FIRST_USER && recovered != null && recovered == previousEntry) {
                 restoreEntry = recovered
@@ -187,7 +192,7 @@ class MainActivity : ComponentActivity() {
         }
         suspend fun acquireAfterHandoff(id: String): BrowserLaunch {
             // A closing Gecko process can briefly own the previous Profile's directory lock.
-            val deadline = android.os.SystemClock.elapsedRealtime() + 5_000
+            val deadline = android.os.SystemClock.elapsedRealtime() + 12_000
             while (true) {
                 try { return coordinator.acquire(id) }
                 catch (e: Exception) {
@@ -198,14 +203,11 @@ class MainActivity : ComponentActivity() {
         }
         fun openSnapshot(launch: BrowserLaunch, name: String?) {
             previousEntry = launch.lease.entryId
-            previousLease = launch.lease.nonce
             try {
                 browser.launch(Intent().setClassName(this@MainActivity, "app.aibrowser.browser.BrowserActivity")
                     .putExtra("launch", launch).putExtra("profileName", name))
             } catch (e: Exception) {
                 previousEntry = null
-                previousLease = null
-                coordinator.end(launch.lease.nonce)
                 throw e
             }
         }
@@ -459,6 +461,7 @@ private fun reportText(report: ImportReport): String {
 
 private fun humanError(error: Exception): String = when (val code = error.message) {
     "PROFILE_IN_USE" -> "仍有入口使用这个 Profile，请先更换账号或移除这些入口。"
+    "BROWSER_OPEN" -> "请先打开当前浏览入口，在菜单中关闭后再切换。"
     "PROFILE_BUSY" -> "浏览器正在使用该 Profile，请返回后再试。"
     "PROFILE_NOT_FOUND" -> "该账号 Profile 已不存在。"
     "NODE_ACTIVE", "NODE_IN_USE" -> "仍有账号固定使用此节点，请先迁移后再删除。"

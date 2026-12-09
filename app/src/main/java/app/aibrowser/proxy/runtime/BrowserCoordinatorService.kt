@@ -19,11 +19,6 @@ class BrowserCoordinatorService : Service() {
             return runBlocking { ProxyCoordinator.installed?.confirmFence(nonce, digest, proof, uid, pid) == true }
         }
 
-        override fun reportVisible(nonce: String, client: IBinder, seq: Long, visible: Boolean) {
-            val (uid, pid) = identity() ?: return
-            ProxyCoordinator.installed?.reportBrowserVisible(nonce, client, seq, visible, uid, pid)
-        }
-
         override fun retry(nonce: String) {
             val (uid, pid) = identity() ?: return
             ProxyCoordinator.installed?.retryBrowser(nonce, uid, pid)
@@ -31,7 +26,7 @@ class BrowserCoordinatorService : Service() {
 
         override fun end(nonce: String) {
             val (uid, pid) = identity() ?: return
-            ProxyCoordinator.installed?.endBrowser(nonce, uid, pid)
+            runBlocking { ProxyCoordinator.installed?.endBrowser(nonce, uid, pid) }
         }
     }
 
