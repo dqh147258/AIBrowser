@@ -52,6 +52,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -125,6 +126,7 @@ fun ProxyScreen(
     onRemoveNode: (String) -> Unit,
     onRebindAndRemoveNode: (nodeId: String, replacementNodeId: String?) -> Unit,
     onRemoveSubscription: (String) -> Unit,
+    pasteDraft: MutableState<String> = remember { mutableStateOf("") },
 ) {
     val context = LocalContext.current
     val reducedMotion = AIBrowserTheme.reducedMotion
@@ -132,7 +134,7 @@ fun ProxyScreen(
     val coroutineScope = rememberCoroutineScope()
 
     // 大段粘贴配置仅保存在内存中，避免写入 SavedInstanceState Binder 缓冲区。
-    var pasteText by remember { mutableStateOf("") }
+    var pasteText by pasteDraft
     var clipboardFeedback by remember { mutableStateOf<String?>(null) }
 
     var searchQuery by rememberSaveable { mutableStateOf("") }

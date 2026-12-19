@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -75,6 +77,15 @@ internal fun EntryCard(
         status.availability == EntryAvailability.ProfileDeleting ||
         status.availability == EntryAvailability.MissingNode
     val markAlpha by animateFloatAsState(if (dimmed) 0.48f else 1f, label = "markAlpha")
+    val minimized = status.availability == EntryAvailability.Minimized
+    val markModifier = if (minimized) {
+        Modifier.drawWithContent {
+            drawContent()
+            val center = Offset(size.width - 4.dp.toPx(), size.height - 4.dp.toPx())
+            drawCircle(colors.card, 7.dp.toPx(), center)
+            drawCircle(colors.ready, 5.dp.toPx(), center)
+        }
+    } else Modifier.alpha(markAlpha)
     val showInlineStatus = status.availability == EntryAvailability.Blocked ||
         status.availability == EntryAvailability.ProfileDeleting ||
         status.availability == EntryAvailability.Starting ||
@@ -89,7 +100,7 @@ internal fun EntryCard(
     }
     val description = "${entry.title}，账号 Profile：${item.profile.name}，${routeModeLabel(entry.mode)}$proxyDesc"
     val stateText = when {
-        status.availability == EntryAvailability.Opening -> status.describe()
+        minimized || status.availability == EntryAvailability.Opening -> status.describe()
         status.canOpen -> "可打开"
         else -> status.describe()
     }
@@ -108,6 +119,7 @@ internal fun EntryCard(
                 interactionSource = interaction,
                 indication = LocalIndication.current,
                 onClickLabel = when {
+                    minimized -> "恢复"
                     status.availability == EntryAvailability.Opening -> "正在准备代理"
                     status.canOpen -> "打开"
                     else -> "查看原因"
@@ -134,7 +146,7 @@ internal fun EntryCard(
                     .padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 52.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ServiceMark(mark, 44.dp, Modifier.alpha(markAlpha))
+                ServiceMark(mark, 44.dp, markModifier)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     EntryTitle(entry.title)
@@ -150,7 +162,7 @@ internal fun EntryCard(
             ) {
                 // 右侧为右上角 48dp 更多按钮留出安全间距，避免图形或长标题碰撞。
                 Box(Modifier.padding(end = 36.dp)) {
-                    ServiceMark(mark, 42.dp, Modifier.alpha(markAlpha))
+                    ServiceMark(mark, 42.dp, markModifier)
                 }
                 Spacer(Modifier.height(10.dp))
                 EntryTitle(entry.title)

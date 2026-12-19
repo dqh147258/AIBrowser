@@ -35,7 +35,13 @@ class BrowserActivity : ComponentActivity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        chrome = BrowserChrome(this, ::closeWindow, { host?.reloadPage() }, { host?.retry() })
+        chrome = BrowserChrome(
+            this,
+            onClose = ::closeWindow,
+            onMinimize = { host?.minimize(this) },
+            onReload = { host?.reloadPage() },
+            onRetry = { host?.retry() },
+        )
         setContentView(chrome.root)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -169,8 +175,9 @@ class BrowserActivity : ComponentActivity() {
         code: String,
         notice: String,
         retryable: Boolean,
+        canMinimize: Boolean,
     ) {
-        chrome.render(title, profileName, nodeLabel, mode, mask, phase, code, notice, retryable, browserView)
+        chrome.render(title, profileName, nodeLabel, mode, mask, phase, code, notice, retryable, canMinimize, browserView)
     }
 
     private fun closeWindow() {

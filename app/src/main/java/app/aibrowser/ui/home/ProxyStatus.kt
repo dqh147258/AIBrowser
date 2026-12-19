@@ -60,6 +60,7 @@ import app.aibrowser.ui.theme.AIBrowserTheme
 
 internal enum class EntryAvailability {
     Ready,
+    Minimized,
     Standby,
     Opening,
     Starting,
@@ -81,6 +82,7 @@ internal data class EntryStatus(
 ) {
     val canOpen: Boolean
         get() = availability == EntryAvailability.Ready ||
+            availability == EntryAvailability.Minimized ||
             availability == EntryAvailability.Standby ||
             availability == EntryAvailability.Starting
 }
@@ -102,16 +104,17 @@ internal fun resolveEntryStatus(
     defaultNodeId: String?,
     nodesById: Map<String, NodeSummary>,
     openingEntryId: String?,
+    minimizedEntryId: String?,
 ): EntryStatus {
     val mode = item.entry.mode
     if (item.profile.state == ProfileState.DELETING) {
         return EntryStatus(mode, EntryAvailability.ProfileDeleting)
     }
     val resolved = resolveProfileProxy(item.profile.pinnedNodeId, defaultNodeId, nodesById)
-    if (openingEntryId == item.entry.id) {
+    if (openingEntryId == item.entry.id || minimizedEntryId == item.entry.id) {
         return EntryStatus(
             mode = mode,
-            availability = EntryAvailability.Opening,
+            availability = if (openingEntryId == item.entry.id) EntryAvailability.Opening else EntryAvailability.Minimized,
             targetNodeLabel = resolved.effectiveNode?.label,
             isPinned = resolved.isPinned,
         )
@@ -230,6 +233,7 @@ internal fun EntryStatus.describe(): String {
     val m = routeModeLabel(mode)
     return when (availability) {
         EntryAvailability.Ready -> "${m}已就绪"
+        EntryAvailability.Minimized -> "已最小化，正在后台运行"
         EntryAvailability.Standby -> "${m}待连接"
         EntryAvailability.Opening -> "正在准备${m}连接"
         EntryAvailability.Starting -> "${m}启动中"
@@ -244,6 +248,7 @@ internal fun EntryStatus.describe(): String {
 
 internal fun EntryStatus.shortLabel(): String = when (availability) {
     EntryAvailability.Ready -> "就绪"
+    EntryAvailability.Minimized -> "已最小化"
     EntryAvailability.Standby -> "可打开"
     EntryAvailability.Opening -> "准备中"
     EntryAvailability.Starting -> "启动中"
@@ -260,7 +265,7 @@ internal data class OpenHint(val message: String, val action: String?)
 internal fun EntryStatus.openHint(profileName: String): OpenHint {
     val m = routeModeLabel(mode)
     return when (availability) {
-        EntryAvailability.Ready, EntryAvailability.Standby -> OpenHint("", null)
+        EntryAvailability.Ready, EntryAvailability.Minimized, EntryAvailability.Standby -> OpenHint("", null)
         EntryAvailability.Opening -> OpenHint("正在准备代理连接，请稍候", null)
         EntryAvailability.Starting -> OpenHint("${m}正在启动，请稍候", null)
         EntryAvailability.Paused -> OpenHint("${m}连接已暂停，正在恢复", "查看")
@@ -309,6 +314,7 @@ internal fun StatusGlyph(
         val s = this.size.minDimension
         val stroke = s * 0.13f
         when (availability) {
+            EntryAvailability.Minimized -> drawCircle(ready)
             EntryAvailability.Ready -> {
                 drawCircle(ready)
                 strokeLines(

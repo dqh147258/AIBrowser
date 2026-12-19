@@ -3,16 +3,19 @@ package app.aibrowser.integration
 import android.app.ActivityManager
 import android.content.Intent
 import android.os.Binder
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.Process
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.aibrowser.AIBrowserApplication
 import app.aibrowser.MainActivity
 import app.aibrowser.browser.BrowserActivity
-import app.aibrowser.browser.ProfileFiles
+import app.aibrowser.browser.ResumeBrowserActivity
 import app.aibrowser.model.BrowserLaunch
 import app.aibrowser.model.ModeState
+import app.aibrowser.model.ProfileState
 import app.aibrowser.model.RouteMode
 import app.aibrowser.proxy.config.ConfigImporter
 import kotlinx.coroutines.*
@@ -44,15 +47,32 @@ class BrowserFlowTest {
         val previous = store.readSettings().selectedNodeId
         val first = store.createProfile("QA $run A")
         val second = store.createProfile("QA $run B")
+        val unused = store.createProfile("QA $run C")
         val created = mutableListOf<String>()
         var selected: String? = null
         var fixed: String? = null
         var active: BrowserLaunch? = null
+        suspend fun deleteAfterExit(profileId: String) {
+            withTimeoutOrNull(25_000) {
+                while (true) {
+                    try {
+                        app.deleteProfile(profileId)
+                        break
+                    } catch (error: Exception) {
+                        if (error.message != "PROFILE_BUSY") throw error
+                        delay(200)
+                    }
+                }
+            } ?: error("Browser still owns profile resources after 25s for test $run")
+        }
         TestUpstream(host).use { defaultServer ->
             val pinnedServer = TestUpstream(host)
+            var failure: Throwable? = null
             try {
                 val main = Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 app.startActivity(main)
+                // Wait for the real launcher window before stacking the first browser over it.
+                awaitNode("账号 Profile 管理")
                 core.reportVisible(owner, ++visibilitySequence, true)
                 val label = "QA-$run"
                 // Gecko treats .localhost as a secure context. WHITE normally routes it directly.
@@ -185,6 +205,59 @@ class BrowserFlowTest {
                         }
                         assertEquals("Browser PID after Home", originalPid, browserPid())
                         assertEquals("Shared document GET count after Home", 1, server.requests.count { it.path == "/shared" })
+                        assertNull("Home is not an explicit minimize", core.minimizedEntryId.value)
+
+                        val card = "${entry.title}，账号 Profile：${first.name}，"
+                        suspend fun minimize() {
+                            click("浏览器菜单")
+                            click("最小化")
+                            withTimeout(5_000) { core.minimizedEntryId.first { it == entry.id } }
+                            awaitNode(card, minimized = true)
+                        }
+                        suspend fun verifyLiveDocument() {
+                            val baseline = server.requests.last { it.path.startsWith(heartbeatPrefix) }
+                            withTimeout(15_000) {
+                                while (server.requests.last { it.path.startsWith(heartbeatPrefix) } == baseline) delay(100)
+                            }
+                            assertEquals(originalPid, browserPid())
+                            assertEquals(launch, core.acquire(entry.id))
+                            assertEquals("Restore must not reload the start URL", 1, server.requests.count { it.path == "/shared" })
+                            assertTrue(server.requests.last { it.path.startsWith(heartbeatPrefix) }.path.startsWith("$heartbeatPrefix$document/"))
+                        }
+                        minimize()
+                        verifyLiveDocument()
+                        awaitNode(card, minimized = true, performClick = true)
+                        withTimeout(10_000) { core.minimizedEntryId.first { it == null } }
+                        verifyLiveDocument()
+
+                        minimize()
+                        click("账号 Profile 管理")
+                        awaitNode("新建")
+                        val error = runCatching { app.deleteProfile(unused.id) }.exceptionOrNull()
+                        assertEquals("PROFILE_BUSY", error?.message)
+                        assertEquals(ProfileState.ACTIVE, store.profiles.value.single { it.id == unused.id }.state)
+                        app.startActivity(Intent(app, ResumeBrowserActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        withTimeout(10_000) { core.minimizedEntryId.first { it == null } }
+                        verifyLiveDocument()
+                        minimize()
+                        assertEquals(originalPid, browserPid())
+                        Process.killProcess(originalPid)
+                        withTimeout(10_000) { core.minimizedEntryId.first { it == null } }
+
+                        awaitNode(card, minimized = false)
+                        val requestsBeforeColdStart = server.requests.count { it.path == "/shared" }
+                        awaitNode(card, minimized = false, performClick = true)
+                        withTimeout(40_000) {
+                            while (server.requests.count { it.path == "/shared" } <= requestsBeforeColdStart) delay(100)
+                        }
+                        assertNotEquals("A dead session must open cold", originalPid, checkNotNull(browserPid()))
+                        click("浏览器菜单")
+                        click("关闭")
+                        withTimeout(10_000) { while (browserPid() != null) delay(100) }
+                        assertNull(core.minimizedEntryId.value)
+                        awaitNode(card, minimized = false)
+                        deleteAfterExit(unused.id)
+                        assertFalse(store.profiles.value.any { it.id == unused.id })
                     }
                     core.end(launch.lease.nonce)
                     active = null
@@ -210,25 +283,89 @@ class BrowserFlowTest {
                 visit(first.id, RouteMode.RULES, "shared", true)
                 pinnedServer.offline = true
                 visit(second.id, RouteMode.FULL, "offline", false)
+            } catch (error: Throwable) {
+                failure = error
+                throw error
             } finally {
                 active?.let { core.end(it.lease.nonce) }
                 core.select(previous)
                 withTimeoutOrNull(10_000) { core.state.first { it.targetNodeId == previous } }
                 core.reportVisible(owner, ++visibilitySequence, false)
                 created.forEach { store.deleteEntry(it) }
-                for (profile in listOf(first, second)) {
-                    store.beginDeleteProfile(profile.id)
-                    runCatching {
-                        ProfileFiles.clear(app, profile.storageKey)
-                        store.finishDeleteProfile(profile.id)
-                    }
-                }
                 pinnedServer.close()
-                fixed?.let { store.deleteNode(it, allowSelected = true) }
-                selected?.let { store.deleteNode(it, allowSelected = true) }
+                try {
+                    for (profile in listOf(first, second, unused)) {
+                        if (store.profiles.value.any { it.id == profile.id }) deleteAfterExit(profile.id)
+                    }
+                    fixed?.let { store.deleteNode(it, allowSelected = true) }
+                    selected?.let { store.deleteNode(it, allowSelected = true) }
+                } catch (cleanup: Exception) {
+                    failure?.addSuppressed(cleanup) ?: throw cleanup
+                }
             }
         }
         Unit
+    }
+
+    private suspend fun click(label: String) = awaitNode(label, performClick = true)
+
+    private suspend fun awaitNode(label: String, minimized: Boolean? = null, performClick: Boolean = false) {
+        val instrument = InstrumentationRegistry.getInstrumentation()
+        val automation = instrument.uiAutomation
+        fun find(node: AccessibilityNodeInfo?, matches: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
+            if (node == null) return null
+            if (matches(node)) return node
+            for (index in 0 until node.childCount) {
+                find(node.getChild(index), matches)?.let { return it }
+            }
+            return null
+        }
+        var window = "no active window"
+        var observation = "no match"
+        var lastMatch = "never matched"
+        var scrolls = 0
+        withTimeoutOrNull(20_000) {
+            var scroll = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+            while (true) {
+                delay(200)
+                // Compose reuses virtual nodes as the grid scrolls and updates their actions in place.
+                if (Build.VERSION.SDK_INT >= 34) automation.clearCache()
+                val root = automation.rootInActiveWindow
+                window = if (root == null) "no active window" else "${root.packageName}/${root.className} #${root.windowId}"
+                if (root == null || root.packageName?.toString() != instrument.targetContext.packageName) continue
+                if (Build.VERSION.SDK_INT < 34 && !root.refresh()) continue
+                val match = find(root) { it.text?.contains(label) == true || it.contentDescription?.contains(label) == true }
+                if (match == null) {
+                    observation = "label absent"
+                    if (minimized == null) continue
+                    val grid = find(root) { it.isScrollable } ?: continue
+                    if (grid.actionList.none { it.id == scroll }) {
+                        scroll = if (scroll == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) {
+                            AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                        } else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                    }
+                    val accepted = grid.performAction(scroll)
+                    observation = "label absent, scroll=$scroll accepted=$accepted"
+                    scrolls++
+                    continue
+                }
+                if (!performClick && minimized == null) break
+                observation = "no clickable ancestor"
+                val button = generateSequence(match) { it.parent }.firstOrNull { it.isClickable } ?: continue
+                if (Build.VERSION.SDK_INT < 34 && !button.refresh()) continue
+                observation = "found clickable node"
+                if (minimized != null) {
+                    val action = button.actionList.firstOrNull { it.id == AccessibilityNodeInfo.ACTION_CLICK }
+                    val state = if (Build.VERSION.SDK_INT >= 30) button.stateDescription else null
+                    lastMatch = "action=${action?.label} state=$state"
+                    if (action?.label?.toString() != (if (minimized) "恢复" else "打开")) continue
+                    if (Build.VERSION.SDK_INT >= 30 && state?.contains("已最小化") != minimized) continue
+                }
+                if (!performClick || button.performAction(AccessibilityNodeInfo.ACTION_CLICK)) break
+                observation = "click rejected"
+            }
+        } ?: error("Could not ${if (performClick) "click" else "find"} $label (minimized=$minimized). " +
+            "Window=$window, $observation, $lastMatch, scroll attempts=$scrolls")
     }
 
     private data class OriginRequest(val path: String, val cookie: String)

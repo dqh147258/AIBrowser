@@ -44,6 +44,29 @@ internal fun pickerSelection(data: Intent, canRead: (Uri) -> Boolean): List<Uri>
     return selection.toList().takeIf { it.isNotEmpty() && it.all(canRead) }
 }
 
+// Finishing the picker owner can revoke temporary URI grants. Only the waiter belongs
+// to the current window; the copy itself survives a configuration change.
+internal class MinimizeAfterCopy(private val scope: CoroutineScope, private val onWaiting: () -> Unit) {
+    private var waiter: Job? = null
+
+    fun defer(copy: Job?, retry: () -> Unit): Boolean {
+        if (waiter?.isActive == true) return true
+        if (copy == null || copy.isCompleted) return false
+        onWaiting()
+        waiter = scope.launch {
+            copy.join()
+            waiter = null
+            if (!copy.isCancelled) retry()
+        }
+        return true
+    }
+
+    fun cancel() {
+        waiter?.cancel()
+        waiter = null
+    }
+}
+
 internal class BrowserDocuments(
     private val context: Context,
     private val scope: CoroutineScope,
@@ -59,6 +82,7 @@ internal class BrowserDocuments(
         }.toSet()
     }
     private var pending: Request? = null
+    val activeCopy: Job? get() = pending?.copying
     private var dialog: AlertDialog? = null
     private var nextRequestCode = 1_000
 

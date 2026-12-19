@@ -45,6 +45,7 @@ import kotlin.math.roundToInt
 internal class BrowserChrome(
     private val context: Context,
     onClose: () -> Unit,
+    onMinimize: () -> Unit,
     onReload: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -70,6 +71,7 @@ internal class BrowserChrome(
     private val menuNodeView: TextView
     private val reloadIcon: ReloadIconDrawable
     private val reloadRow: MenuActionRow
+    private val minimizeRow: MenuActionRow
 
     private val cover: LinearLayout
     private val coverBadge: FrameLayout
@@ -424,6 +426,17 @@ internal class BrowserChrome(
         )
         menuContent.addView(reloadRow.container, LinearLayout.LayoutParams(MATCH, WRAP))
 
+        minimizeRow = createMenuActionRow(
+            icon = MinimizeIconDrawable(palette.muted, dp(19)),
+            label = "最小化",
+            onClick = {
+                dismissMenuInternal(restoreFocus = false)
+                onMinimize()
+            },
+        )
+        minimizeRow.container.visibility = View.GONE
+        menuContent.addView(minimizeRow.container, LinearLayout.LayoutParams(MATCH, WRAP))
+
         val closeRow = createMenuActionRow(
             icon = CloseIconDrawable(palette.muted, dp(19)),
             label = "关闭",
@@ -510,6 +523,7 @@ internal class BrowserChrome(
         code: String,
         notice: String,
         retryable: Boolean,
+        canMinimize: Boolean,
         browserView: View? = null,
     ) {
         val cleanOrigin = title.trim().ifEmpty { DEFAULT_ORIGIN }
@@ -544,6 +558,7 @@ internal class BrowserChrome(
 
         updateCoverIndicator(phase)
         updateReloadAvailability(enabled = !mask)
+        minimizeRow.container.visibility = if (canMinimize) View.VISIBLE else View.GONE
         cover.visibility = if (mask) View.VISIBLE else View.GONE
         browserView?.visibility = if (mask) View.INVISIBLE else View.VISIBLE
         retryButton.visibility = if (retryable) View.VISIBLE else View.GONE
@@ -1176,6 +1191,15 @@ internal class BrowserChrome(
             val tip = Path().apply { moveTo(20f, 3f); lineTo(20f, 8f); lineTo(15f, 8f) }
             canvas.drawPath(tip, strokePaint)
             canvas.restore()
+        }
+    }
+
+    private class MinimizeIconDrawable(color: Int, sizePx: Int) : VectorGlyphDrawable(color, sizePx) {
+        override fun draw(canvas: Canvas) {
+            val pad = bounds.width() * 0.18f
+            val y = bounds.exactCenterY()
+            strokePaint.strokeWidth = bounds.width() * 0.105f
+            canvas.drawLine(bounds.left + pad, y, bounds.right - pad, y, strokePaint)
         }
     }
 

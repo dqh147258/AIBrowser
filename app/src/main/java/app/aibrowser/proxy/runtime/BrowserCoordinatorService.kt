@@ -24,6 +24,11 @@ class BrowserCoordinatorService : Service() {
             ProxyCoordinator.installed?.retryBrowser(nonce, uid, pid)
         }
 
+        override fun setMinimized(nonce: String, minimized: Boolean) {
+            val (uid, pid) = identity() ?: return
+            ProxyCoordinator.installed?.setBrowserMinimized(nonce, minimized, uid, pid)
+        }
+
         override fun end(nonce: String) {
             val (uid, pid) = identity() ?: return
             runBlocking { ProxyCoordinator.installed?.endBrowser(nonce, uid, pid) }

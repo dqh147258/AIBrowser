@@ -116,6 +116,7 @@ fun LauncherScreen(
     nodes: List<NodeSummary>,
     defaultNodeId: String?,
     openingEntryId: String?,
+    minimizedEntryId: String?,
     onOpen: (String) -> Unit,
     onRetryMode: (RouteMode) -> Unit,
     onRetryBlocked: () -> Unit,
@@ -165,6 +166,7 @@ fun LauncherScreen(
             when (status.availability) {
                 EntryAvailability.Opening -> Unit
                 EntryAvailability.Ready,
+                EntryAvailability.Minimized,
                 EntryAvailability.Standby,
                 EntryAvailability.Starting,
                 -> latestOnOpen(item.entry.id)
@@ -268,6 +270,7 @@ fun LauncherScreen(
             defaultNodeId = defaultNodeId,
             nodesById = nodesById,
             openingEntryId = openingEntryId,
+            minimizedEntryId = minimizedEntryId,
             notice = notice,
             gridState = gridState,
             innerPadding = innerPadding,
@@ -291,6 +294,7 @@ fun LauncherScreen(
             defaultNodeId = defaultNodeId,
             nodesById = nodesById,
             openingEntryId = openingEntryId,
+            minimizedEntryId = minimizedEntryId,
         )
         val resolvedProxy = remember(menuItem.profile.pinnedNodeId, defaultNodeId, nodesById) {
             resolveProfileProxy(menuItem.profile.pinnedNodeId, defaultNodeId, nodesById)
@@ -460,6 +464,7 @@ private fun LauncherGrid(
     defaultNodeId: String?,
     nodesById: Map<String, NodeSummary>,
     openingEntryId: String?,
+    minimizedEntryId: String?,
     notice: ProxyNotice?,
     gridState: LazyGridState,
     innerPadding: PaddingValues,
@@ -531,6 +536,7 @@ private fun LauncherGrid(
                         defaultNodeId = defaultNodeId,
                         nodesById = nodesById,
                         openingEntryId = openingEntryId,
+                        minimizedEntryId = minimizedEntryId,
                     )
                     EntryCard(
                         item = item,
@@ -655,7 +661,7 @@ private fun EntryActionSheet(
                 else -> {
                     SheetActionRow(
                         icon = AppIcons.OpenInNew,
-                        label = "打开",
+                        label = if (status.availability == EntryAvailability.Minimized) "恢复" else "打开",
                         onClick = onOpen,
                     )
                 }

@@ -48,6 +48,7 @@ private fun Sample(entries: List<EntryWithProfile>, state: ProxyState, dark: Boo
             nodes = listOf(NodeSummary("node-1", null, "东京", 5, null)),
             defaultNodeId = state.targetNodeId,
             openingEntryId = null,
+            minimizedEntryId = if (state.full is ModeState.Ready) "e1" else null,
             onRetryMode = {},
             onRetryBlocked = {},
             onFixProfileProxy = {},

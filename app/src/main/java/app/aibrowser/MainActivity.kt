@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -43,9 +44,14 @@ private data class Confirmation(val title: String, val body: String, val result:
 private data class Tags(val nodeId: String, val choices: List<String>)
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        internal const val ACTION_SHOW_LIBRARY = "app.aibrowser.SHOW_LIBRARY"
+    }
+
     private val graph get() = application as AIBrowserApplication
     private val visibility = Binder()
     private var sequence = 0L
+    private var showLibrary by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +62,12 @@ class MainActivity : ComponentActivity() {
         }
         setContent { AIBrowserTheme { Library() } }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == ACTION_SHOW_LIBRARY) showLibrary = true
+    }
+
     override fun onStart() {
         super.onStart()
         graph.coordinator.reportVisible(visibility, ++sequence, true)
@@ -78,11 +90,21 @@ class MainActivity : ComponentActivity() {
         val subscriptions by store.subscriptions.collectAsState()
         val proxy by coordinator.state.collectAsState()
         val defaultNodeId by coordinator.defaultNodeId.collectAsState()
-        val nodesById = remember(nodes) { nodes.associateBy { it.id } }
+        val minimizedEntryId by coordinator.minimizedEntryId.collectAsState()
         val scope = rememberCoroutineScope()
         val notices = remember { SnackbarHostState() }
         var page by rememberSaveable { mutableStateOf(Page.HOME) }
         var editId by rememberSaveable { mutableStateOf<String?>(null) }
+        val drafts = rememberSaveableStateHolder()
+        val proxyDraft = remember { mutableStateOf("") }
+        val draftKey = if (page == Page.EDIT) "edit:$editId" else page.name
+        LaunchedEffect(showLibrary) {
+            if (showLibrary) {
+                // Keep interrupted drafts for the next visit to that screen.
+                page = Page.HOME
+                showLibrary = false
+            }
+        }
         var openingEntryId by rememberSaveable { mutableStateOf<String?>(null) }
         var profilePickerTargetId by rememberSaveable { mutableStateOf<String?>(null) }
         var busy by remember { mutableStateOf(false) }
@@ -213,12 +235,16 @@ class MainActivity : ComponentActivity() {
         }
         fun openEntry(id: String) {
             if (busy) return
-            val item = entries.firstOrNull { it.entry.id == id } ?: return
+            val item = store.entries.value.firstOrNull { it.entry.id == id } ?: return
             if (item.profile.state == ProfileState.DELETING) {
                 notify("账号「${item.profile.name}」正在清理删除")
                 return
             }
-            val resolved = resolveProfileProxy(item.profile.pinnedNodeId, defaultNodeId, nodesById)
+            val resolved = resolveProfileProxy(
+                item.profile.pinnedNodeId,
+                coordinator.defaultNodeId.value,
+                store.nodes.value.associateBy { it.id },
+            )
             when (resolved) {
                 is ResolvedProfileProxy.PinnedMissing -> {
                     notify("账号「${item.profile.name}」的固定代理已缺失", actionLabel = "去修改") {
@@ -248,6 +274,13 @@ class MainActivity : ComponentActivity() {
                 } catch (e: Exception) {
                     val code = e.message
                     when {
+                        code == "BROWSER_OPEN" -> {
+                            val background = store.entries.value.firstOrNull { it.entry.id == coordinator.minimizedEntryId.value }
+                            if (background == null) notify(humanError(e))
+                            else notify("请先关闭后台应用「${background.entry.title}」再切换", actionLabel = "恢复") {
+                                if (coordinator.minimizedEntryId.value == background.entry.id) openEntry(background.entry.id)
+                            }
+                        }
                         code == "NO_PROXY_EGRESS" && targetNodeId != null -> {
                             notify(humanError(e), actionLabel = "选出口") {
                                 runAction {
@@ -296,7 +329,11 @@ class MainActivity : ComponentActivity() {
                 restoreEntry = null
             }
         }
-        val home = { page = Page.HOME }
+        val home = {
+            drafts.removeState(draftKey)
+            if (page == Page.PROXY) proxyDraft.value = ""
+            page = Page.HOME
+        }
         BackHandler(enabled = page != Page.HOME && confirmation == null && tags == null) { home() }
         Box(Modifier.fillMaxSize()) {
             when (page) {
@@ -306,6 +343,7 @@ class MainActivity : ComponentActivity() {
                     nodes = nodes,
                     defaultNodeId = defaultNodeId,
                     openingEntryId = openingEntryId,
+                    minimizedEntryId = minimizedEntryId,
                     onOpen = ::openEntry,
                     onRetryMode = { coordinator.retry(it) },
                     onRetryBlocked = {
@@ -328,7 +366,7 @@ class MainActivity : ComponentActivity() {
                     onProfiles = { page = Page.PROFILES },
                     onProxy = { page = Page.PROXY },
                 )
-                Page.EDIT -> EntryEditorScreen(
+                Page.EDIT -> drafts.SaveableStateProvider(draftKey) { EntryEditorScreen(
                     entry = entries.firstOrNull { it.entry.id == editId }?.entry,
                     profiles = profiles,
                     nodes = nodes,
@@ -341,8 +379,8 @@ class MainActivity : ComponentActivity() {
                         home()
                     } },
                     onCreateProfile = { runAction { store.createProfile(it) } },
-                )
-                Page.PROFILES -> ProfilesScreen(
+                ) }
+                Page.PROFILES -> drafts.SaveableStateProvider(draftKey) { ProfilesScreen(
                     profiles = profiles,
                     entries = entries,
                     nodes = nodes,
@@ -364,14 +402,11 @@ class MainActivity : ComponentActivity() {
                         withContext(Dispatchers.IO) { ProfileFiles.clear(this@MainActivity, p.storageKey) }
                         notify("已清除该 Profile 的浏览数据")
                     } },
-                    onDelete = { id -> runAction {
-                        val p = store.beginDeleteProfile(id)
-                        withContext(Dispatchers.IO) { ProfileFiles.clear(this@MainActivity, p.storageKey) }
-                        store.finishDeleteProfile(id)
-                    } },
-                    onOpenProxy = { page = Page.PROXY },
-                )
-                Page.PROXY -> ProxyScreen(
+                    onDelete = { id -> runAction { graph.deleteProfile(id) } },
+                    onOpenProxy = { drafts.removeState(draftKey); page = Page.PROXY },
+                ) }
+                Page.PROXY -> drafts.SaveableStateProvider(draftKey) { ProxyScreen(
+                    pasteDraft = proxyDraft,
                     state = proxy,
                     defaultNodeId = defaultNodeId,
                     nodes = nodes,
@@ -431,7 +466,7 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     } },
-                )
+                ) }
             }
             SnackbarHost(notices, modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 8.dp))
         }
@@ -462,7 +497,7 @@ private fun reportText(report: ImportReport): String {
 private fun humanError(error: Exception): String = when (val code = error.message) {
     "PROFILE_IN_USE" -> "仍有入口使用这个 Profile，请先更换账号或移除这些入口。"
     "BROWSER_OPEN" -> "请先打开当前浏览入口，在菜单中关闭后再切换。"
-    "PROFILE_BUSY" -> "浏览器正在使用该 Profile，请返回后再试。"
+    "PROFILE_BUSY" -> "请从浏览器菜单关闭当前会话，等待浏览器退出后重试。"
     "PROFILE_NOT_FOUND" -> "该账号 Profile 已不存在。"
     "NODE_ACTIVE", "NODE_IN_USE" -> "仍有账号固定使用此节点，请先迁移后再删除。"
     "NODE_NOT_FOUND" -> "目标代理节点已不存在。"

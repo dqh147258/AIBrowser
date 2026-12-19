@@ -7,6 +7,9 @@ import android.content.ServiceConnection
 import android.net.Uri
 import android.os.IBinder
 import android.os.Process
+import android.widget.Toast
+import androidx.lifecycle.Lifecycle
+import app.aibrowser.MainActivity
 import app.aibrowser.model.BrowserLaunch
 import app.aibrowser.proxy.runtime.BrowserCoordinatorService
 import app.aibrowser.proxy.runtime.IBrowserCoordinator
@@ -50,6 +53,9 @@ internal class BrowserSessionHost(
     private var runtime: GeckoRuntime? = null
     private var probe: GeckoSession? = null
     private var checkTimeout: Job? = null
+    private val pendingMinimize = MinimizeAfterCopy(scope) {
+        Toast.makeText(context, "正在读取所选文件，完成后将最小化", Toast.LENGTH_SHORT).show()
+    }
     private var coordinator: IBrowserCoordinator? = null
     private var visible = false
     private var serviceStarted = false
@@ -94,6 +100,7 @@ internal class BrowserSessionHost(
 
     fun attach(window: BrowserActivity) {
         activity = window
+        if (started && taskId == -1) reportMinimized(false)
         taskId = window.taskId
         runtime?.configurationChanged(window.resources.configuration)
         display()
@@ -120,8 +127,34 @@ internal class BrowserSessionHost(
         }
     }
 
+    fun minimize(window: BrowserActivity) {
+        if (window !== activity || !visible || closingOrFailed || pages.isEmpty() ||
+            window.isFinishing || window.lifecycle.currentState != Lifecycle.State.RESUMED
+        ) return
+        if (pendingMinimize.defer(documents.activeCopy) { minimize(window) }) return
+        taskId = -1
+        reportMinimized(true)
+        setVisible(window, false)
+        window.startActivity(Intent(window, MainActivity::class.java)
+            .setAction(MainActivity.ACTION_SHOW_LIBRARY)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        window.finish()
+        detach(window)
+        // Releasing the display deactivates the session. Keep the current page running headlessly.
+        pages.lastOrNull()?.session?.setActive(true)
+    }
+
+    private fun reportMinimized(minimized: Boolean) {
+        try {
+            coordinator?.setMinimized(launch.lease.nonce, minimized)
+        } catch (_: android.os.RemoteException) {
+            fail("STALE_LEASE")
+        }
+    }
+
     fun detach(window: BrowserActivity) {
         if (activity !== window) return
+        pendingMinimize.cancel()
         formPrompts.cancelForActivity(window)
         if (window.isFinishing) documents.cancel() else documents.detach()
         if (window.isFinishing) downloads.cancelPicker()
@@ -143,6 +176,7 @@ internal class BrowserSessionHost(
             downloads.showPicker(window)
             deliverDocuments()
         } else {
+            pendingMinimize.cancel()
             formPrompts.cancel()
             if (terminal) end()
         }
@@ -586,6 +620,7 @@ internal class BrowserSessionHost(
             code = code,
             notice = notice.ifEmpty { if (serviceLimited) "系统限制了后台运行" else "" },
             retryable = !terminal && phase == "BLOCKED" && code != "FENCE_UNAVAILABLE",
+            canMinimize = page != null && !closingOrFailed,
         )
         window.setSiteFullscreen(ready && page?.fullscreen == true)
         window.pageProgress(if (ready) page?.progress else null)

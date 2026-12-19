@@ -23,9 +23,18 @@ object ProfileFiles {
     private val held = mutableSetOf<Path>()
 
     fun clear(context: Context, storageKey: String) {
+        clearLocked(context, storageKey) {}
+    }
+
+    internal suspend fun clearForDeletion(context: Context, storageKey: String, markDeleting: suspend () -> Unit) {
+        clearLocked(context, storageKey) { markDeleting() }
+    }
+
+    private inline fun clearLocked(context: Context, storageKey: String, beforeClear: () -> Unit) {
         val directory = profilePath(context, storageKey)
         withLock(context, storageKey) {
             if (hasGeckoWorkers(context)) throw BrowserFailure("PROFILE_BUSY")
+            beforeClear()
             try {
                 deleteTree(directory)
             } catch (_: IOException) {
@@ -62,7 +71,7 @@ object ProfileFiles {
         }
     }
 
-    private fun <T> withLock(context: Context, storageKey: String, block: () -> T): T =
+    private inline fun <T> withLock(context: Context, storageKey: String, block: () -> T): T =
         lock(context, storageKey).use { block() }
 
     private fun lock(context: Context, storageKey: String): ProfileLock {

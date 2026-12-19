@@ -61,6 +61,8 @@ class ProxyCoordinator(
     val state: StateFlow<ProxyState> = mutableState.asStateFlow()
     private val mutableDefaultNodeId = MutableStateFlow<String?>(null)
     val defaultNodeId: StateFlow<String?> = mutableDefaultNodeId.asStateFlow()
+    private val mutableMinimizedEntryId = MutableStateFlow<String?>(null)
+    val minimizedEntryId: StateFlow<String?> = mutableMinimizedEntryId.asStateFlow()
     private val runs = mutableMapOf<RouteMode, ModeRun>()
     private val modeJobs = mutableMapOf<RouteMode, Job>()
     private val bridge = UnixSocksBridge()
@@ -103,6 +105,9 @@ class ProxyCoordinator(
         }
         scope.launch {
             store.profiles.drop(1).collect { enqueue { reconcileStoreChanges() } }
+        }
+        scope.launch {
+            store.entries.drop(1).collect { enqueue { reconcileStoreChanges() } }
         }
         connectivity?.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(available: Network) = enqueue {
@@ -188,6 +193,18 @@ class ProxyCoordinator(
 
     fun end(leaseNonce: String) = enqueue {
         browser?.takeIf { it.launch.lease.nonce == leaseNonce }?.let { endBrowser(it) }
+    }
+
+    // Serialize deletion with lease acquisition, including the previous process's shutdown.
+    internal suspend fun withBrowserIdle(block: suspend () -> Unit) = exchange {
+        if (activeAcquire != null) throw RuntimeFailure("PROFILE_BUSY")
+        browser?.let { session ->
+            if (!session.ending || fence?.hasExited(session.launch, session.pid) != true) {
+                throw RuntimeFailure("PROFILE_BUSY")
+            }
+            forgetBrowser(session)
+        }
+        withContext(Dispatchers.IO) { block() }
     }
 
     suspend fun <T> withFullTunnel(host: String, port: Int, block: (Socket) -> T): T {
@@ -280,6 +297,11 @@ class ProxyCoordinator(
             stopMode(mode)
             startMode(mode)
         }
+    }
+
+    internal fun setBrowserMinimized(nonce: String, minimized: Boolean, uid: Int, pid: Int) = enqueue {
+        val session = matchingBrowser(nonce, uid, pid) ?: return@enqueue
+        mutableMinimizedEntryId.value = if (minimized) session.launch.lease.entryId else null
     }
 
     internal suspend fun endBrowser(nonce: String, uid: Int, pid: Int) = exchange {
@@ -862,6 +884,7 @@ class ProxyCoordinator(
     }
 
     private fun revokeBrowser(session: BrowserSession) {
+        mutableMinimizedEntryId.value = null
         if (!session.ending) runCatching { session.callback?.onEnded() }
         session.ending = true
         session.digest = null
